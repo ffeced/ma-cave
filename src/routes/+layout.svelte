@@ -10,10 +10,7 @@
 		<div class="dropdown dropdown-end">
 			<div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
 				<div class="w-10 rounded-full">
-					<img
-						alt="Tailwind CSS Navbar component"
-						src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"
-					/>
+					<i class="fa-regular fa-user text-xl"></i>
 				</div>
 			</div>
 			<ul
