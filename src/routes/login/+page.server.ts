@@ -1,3 +1,4 @@
+import { db } from '$lib/db.server.js';
 import { redirect, error } from '@sveltejs/kit';
 
 export const actions = {
@@ -5,12 +6,16 @@ export const actions = {
         const data = await request.formData();
         const email = data.get('email') as string;
         const password = data.get('password') as string;
+
         if (email !== null && password !== null) {
-            cookies.set('sessionId', email, {
-                path: '/'
-            });
-            redirect(302, '/ma-cave');
+
+            const user = await db.user.findUnique({ where: { email: email, password: password } });
+            if (user?.id) {
+                cookies.set('sessionId', email, {
+                    path: '/'
+                });
+                redirect(302, '/ma-cave');
+            }
         }
-        error(403, 'Authentification failed');
     },
 };
