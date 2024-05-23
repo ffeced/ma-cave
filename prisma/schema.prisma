@@ -9,14 +9,29 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url = env("POSTGRES_PRISMA_URL") // uses connection pooling
+  provider  = "postgresql"
+  url       = env("POSTGRES_PRISMA_URL") // uses connection pooling
   directUrl = env("POSTGRES_URL_NON_POOLING") // uses a direct connection
 }
 
-
 model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
+  id       Int    @id @default(autoincrement())
+  email    String @unique
   password String
+}
+
+model Domaine {
+  id  Int    @id @default(autoincrement())
+  nom String @unique
+  Vin Vin[]
+}
+
+model Vin {
+  id        Int     @id @default(autoincrement())
+  couleur   String
+  millesime Int
+  domaine   Domaine @relation(fields: [domainId], references: [id])
+  domainId  Int
+  cuvee     String
+  quantite  Int
 }
