@@ -1,5 +1,7 @@
 <script>
 	import Card from '$lib/components/Card.svelte';
+
+	export let data;
 </script>
 
 <label class="input input-bordered flex items-center gap-2">
@@ -7,13 +9,7 @@
 	<i class="fa fa-search"></i>
 </label>
 <div class="flex flex-row flex-wrap">
-	<Card></Card>
-	<Card></Card>
-	<Card></Card>
-	<Card></Card>
-	<Card></Card>
-	<Card></Card>
-	<Card></Card>
-	<Card></Card>
-	<Card></Card>
+	{#each data.vins as vin, i}
+		<Card {vin}></Card>
+	{/each}
 </div>
