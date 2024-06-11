@@ -1,5 +1,5 @@
 import { db } from '$lib/db.server.js';
-import { redirect, error } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 
 export const actions = {
     login: async ({ cookies, request }) => {

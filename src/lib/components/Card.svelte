@@ -2,8 +2,6 @@
 	import type { Vin } from '@prisma/client';
 
 	export let vin: Vin;
-
-	console.log(vin);
 </script>
 
 <div class="card card-compact w-64 bg-base-100 shadow-xl m-3">

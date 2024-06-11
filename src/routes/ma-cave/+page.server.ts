@@ -1,14 +1,13 @@
 import type { PageServerLoad } from "./$types";
 import { checkConnection } from "$lib/guard";
-import { PrismaClient } from "@prisma/client";
+import { db } from "$lib/db.server";
 
-const prisma = new PrismaClient();
 
 export const load: PageServerLoad = async ({ cookies }) => {
     checkConnection(cookies);
 
     return {
-        vins: await prisma.vin.findMany({
+        vins: await db.vin.findMany({
             include: {
                 domaine: true // will include all fields
             }
