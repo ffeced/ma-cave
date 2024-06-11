@@ -18,7 +18,7 @@ export const actions = {
         const appelation = data.get('appelation') as string;
         const millesime = data.get('millesime') as string;
         const quantite = data.get('quantite') as string;
-        //   const commentaire = data.get('commentaire') as string;
+        const commentaire = data.get('commentaire') as string;
 
         await db.vin.create({
             data: {
@@ -28,6 +28,7 @@ export const actions = {
                 appelation: appelation,
                 millesime: +millesime,
                 quantite: +quantite,
+                commentaire: commentaire,
             },
         });
 

@@ -23,16 +23,17 @@ model User {
 model Domaine {
   id  Int    @id @default(autoincrement())
   nom String @unique
-  Vin Vin[] @relation("domaine")
+  Vin Vin[]  @relation("domaine")
 }
 
 model Vin {
-  id         Int     @id @default(autoincrement())
-  couleur    String
-  millesime  Int
-  domaine    Domaine @relation("domaine",fields: [domaineId], references: [id])
-  domaineId  Int
-  cuvee      String
-  appelation String
-  quantite   Int
+  id          Int     @id @default(autoincrement())
+  couleur     String
+  millesime   Int
+  domaine     Domaine @relation("domaine", fields: [domaineId], references: [id])
+  domaineId   Int
+  cuvee       String
+  appelation  String
+  quantite    Int
+  commentaire String?
 }
