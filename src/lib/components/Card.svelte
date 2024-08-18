@@ -7,7 +7,7 @@
 <div class="card card-compact w-64 bg-base-100 shadow-xl m-3">
 	<figure>
 		<img
-			src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.jpg"
+			src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
 			alt="Shoes"
 		/>
 	</figure>

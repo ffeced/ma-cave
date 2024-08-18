@@ -1,5 +1,9 @@
 <div>
-	<input name="couleur" type="text" placeholder="Type" class="input input-bordered m-4" />
+	<select name="couleur" class="select select-bordered w-full max-w-48 m-4">
+		<option disabled selected>Type</option>
+		<option>Rouge</option>
+		<option>Blanc</option>
+	</select>
 	<input name="domaine" type="text" placeholder="Domaine" class="input input-bordered m-4" />
 	<input name="cuvee" type="text" placeholder="Cuvée" class="input input-bordered m-4" />
 </div>
