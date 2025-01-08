@@ -5,9 +5,9 @@
 
 	let { data }: { data: PageData } = $props();
 </script>
-
+<h1>{data?.vins?.appelation}</h1>
 <div class="flex flex-col items-center justify-center">
-	<form method="POST" action="?/create">
+	<form method="POST" action="?/update">
 		<VinForm />
 	</form>
 </div>
