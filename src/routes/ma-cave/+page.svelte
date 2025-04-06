@@ -21,13 +21,6 @@
 
 	
     let filteredVins = $derived(data?.data?.vins.filter(filterVins));
-	
-	$effect(() => {
-		console.log('searchQuery', searchQuery);
-        console.log('filteredVins', filteredVins?.length);
-        console.log('data?.vins', data?.data?.vins?.length);
-
-	});
     
 </script>
 
