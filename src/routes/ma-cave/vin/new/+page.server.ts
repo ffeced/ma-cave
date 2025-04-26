@@ -11,7 +11,7 @@ export const actions = {
     create: async ({ request }) => {
         const data = await request.formData();
         const couleur = data.get('couleur') as string;
-        //     const domaine = data.get('domaine') as string;
+        const domaine = data.get('domaine') as string;
         //   const region = data.get('region') as string;
         const cuvee = data.get('cuvee') as string;
 
@@ -20,15 +20,37 @@ export const actions = {
         const quantite = data.get('quantite') as string;
         const commentaire = data.get('commentaire') as string;
 
+        let monDomaine = await db.domaine.findFirst({
+            where: {
+                nom: domaine
+            }
+        });
+
+        if (!monDomaine) {
+            monDomaine = await db.domaine.create({
+                data: {
+                    nom: domaine,
+                },
+            });
+        }
+
+
+        console.log(monDomaine);
+        console.log(domaine);
+
         await db.vin.create({
             data: {
                 couleur: couleur,
-                domaineId: 1,
                 cuvee: cuvee,
                 appelation: appelation,
                 millesime: +millesime,
                 quantite: +quantite,
                 commentaire: commentaire,
+                domaine: {
+                    connect: {
+                        id: monDomaine.id,
+                    },
+                }
             },
         });
 
