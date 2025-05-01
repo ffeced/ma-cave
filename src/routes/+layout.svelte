@@ -8,15 +8,11 @@
 	</div>
 	<div class="flex-none">
 		<a href="/ma-cave/vin/new" class="btn btn-ghost btn-circle avatar">
-			<div class="w-10 rounded-full">
-				<i class="fa-regular fa-plus text-xl"></i>
-			</div>
+			<i class="fa-regular fa-plus text-xl" />
 		</a>
 		<div class="dropdown dropdown-end">
 			<div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
-				<div class="w-10 rounded-full">
-					<i class="fa-regular fa-user text-xl"></i>
-				</div>
+				<i class="fa-regular fa-user text-xl" />
 			</div>
 			<ul
 				tabindex="0"
