@@ -26,12 +26,20 @@ model Domaine {
   Vin Vin[]  @relation("domaine")
 }
 
+model Region {
+  id  Int    @id @default(autoincrement())
+  nom String @unique
+  Vin Vin[]  @relation("region")
+}
+
 model Vin {
   id          Int     @id @default(autoincrement())
   couleur     String
   millesime   Int
   domaine     Domaine @relation("domaine", fields: [domaineId], references: [id])
   domaineId   Int
+  region      Region? @relation("region", fields: [regionId], references: [id])
+  regionId    Int?
   cuvee       String
   appelation  String
   quantite    Int

@@ -12,7 +12,7 @@ export const actions = {
         const data = await request.formData();
         const couleur = data.get('couleur') as string;
         const domaine = data.get('domaine') as string;
-        //   const region = data.get('region') as string;
+        const region = data.get('region') as string;
         const cuvee = data.get('cuvee') as string;
 
         const appelation = data.get('appelation') as string;
@@ -33,11 +33,15 @@ export const actions = {
                 },
             });
         }
+        let maRegion = null;
 
-
-        console.log(monDomaine);
-        console.log(domaine);
-
+        if (region) {
+            maRegion = await db.region.findFirst({
+                where: {
+                    nom: region,
+                }
+            });
+        }
         await db.vin.create({
             data: {
                 couleur: couleur,
@@ -46,11 +50,16 @@ export const actions = {
                 millesime: +millesime,
                 quantite: +quantite,
                 commentaire: commentaire,
+                region: !maRegion ? undefined : {
+                    connect: {
+                        id: maRegion.id,
+                    },
+                },
                 domaine: {
                     connect: {
                         id: monDomaine.id,
                     },
-                }
+                },
             },
         });
 
