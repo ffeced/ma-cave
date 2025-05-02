@@ -17,7 +17,7 @@
 		<p>{vin?.appelation}</p>
 		Quantité : {vin?.quantite}
 		<div class="card-actions justify-end">
-			<button class="btn btn-primary">Voir</button>
+			<a href="/ma-cave/vin/{vin.id}" class="btn btn-primary">Voir</a>
 		</div>
 	</div>
 </div>
