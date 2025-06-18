@@ -5,11 +5,8 @@
 </script>
 
 <div class="card card-compact w-64 bg-base-100 shadow-xl m-3">
-	<figure>
-		<img
-			src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-			alt="Shoes"
-		/>
+	<figure class="aspect-[4/3] w-full">
+		<img src="vin.png" alt="Shoes" class="w-full h-full object-contain" />
 	</figure>
 	<div class="card-body">
 		<h2 class="card-title">{vin?.domaine?.nom} {vin?.cuvee}</h2>
