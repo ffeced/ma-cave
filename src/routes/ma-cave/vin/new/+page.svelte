@@ -3,7 +3,7 @@
 </script>
 
 <div class="flex flex-col items-center justify-center">
-	<form method="POST" action="?/create">
+	<form method="POST" enctype="multipart/form-data" action="?/create">
 		<VinForm />
 	</form>
 </div>

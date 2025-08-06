@@ -26,7 +26,7 @@
 </div>
 <div class="flex flex-col">
 	<label for="avatar" class="mt-4 ml-4">Etiquette</label>
-	<input type="file" id="avatar" class="file-input w-full max-w-md mb-4 ml-4" />
+	<input type="file" id="avatar" name="avatar" class="file-input w-full max-w-md mb-4 ml-4" />
 </div>
 <div>
 	<textarea

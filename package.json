@@ -42,7 +42,8 @@
 	"dependencies": {
 		"@prisma/client": "^6.13.0",
 		"@sveltejs/adapter-vercel": "^5.8.1",
-		"vercel": "^44.7.0"
+		"@vercel/blob": "^1.1.1",
+		"vercel": "^44.7.3"
 	},
 	"prisma": {
 		"seed": "ts-node prisma/seed.ts"

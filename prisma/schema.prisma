@@ -43,5 +43,6 @@ model Vin {
   cuvee       String
   appelation  String
   quantite    Int
+  imgUrl      String?
   commentaire String?
 }

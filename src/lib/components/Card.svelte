@@ -6,7 +6,11 @@
 
 <div class="card card-compact w-64 bg-base-100 shadow-xl m-3">
 	<figure class="aspect-[4/3] w-full">
-		<img src="vin.png" alt="Shoes" class="w-full h-full object-contain" />
+		{#if vin.imgUrl}
+			<img src={vin.imgUrl} alt="Etiquette" class="w-full h-full object-contain" />
+		{:else}
+			<img src="vin.png" alt="Shoes" class="w-full h-full object-contain" />
+		{/if}
 	</figure>
 	<div class="card-body">
 		<h2 class="card-title">{vin?.domaine?.nom} {vin?.cuvee}</h2>
