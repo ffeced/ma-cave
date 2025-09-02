@@ -10,7 +10,10 @@ export const load: PageServerLoad = async ({ cookies, params }) => {
         vins: await db.vin.findUniqueOrThrow({
             where: {
                 id: +params.id,
-              },
-        }).catch(() => {   redirect(302, '/ma-cave'); }),
+            },
+            include: {
+                domaine: {}
+            }
+        }).catch(() => { redirect(302, '/ma-cave'); }),
     };
 }

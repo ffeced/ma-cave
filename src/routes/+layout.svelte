@@ -4,7 +4,7 @@
 
 <div class="navbar bg-base-100">
 	<div class="flex-1">
-		<a href="/" class="btn btn-ghost text-xl">Ma cave</a>
+		<a href="/ma-cave" class="btn btn-ghost text-xl">Ma cave</a>
 	</div>
 	<div class="flex-none">
 		<a href="/ma-cave/vin/new" aria-label="New" class="btn btn-ghost btn-circle avatar">

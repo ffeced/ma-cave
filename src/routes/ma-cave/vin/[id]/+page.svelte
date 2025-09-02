@@ -10,7 +10,7 @@
 			{#if vin.imgUrl}
 				<img src={vin.imgUrl} alt="Etiquette" class="w-full h-full object-contain" />
 			{:else}
-				<img src="vin.png" alt="Shoes" class="w-full h-full object-contain opacity-60" />
+				<img src="/vin.png" alt="Shoes" class="w-full h-full object-contain opacity-60" />
 			{/if}
 		</figure>
 		<div class="card-body">
