@@ -21,6 +21,7 @@ export async function getFormData(request: Request): Promise<Prisma.VinCreateInp
         const buffer = await avatar.arrayBuffer();
         const remoteFile = await put(`avatars/${avatar.name}`, buffer, {
             access: 'public',
+            addRandomSuffix: true,
         });
         avatarUrl = remoteFile.url;
     }

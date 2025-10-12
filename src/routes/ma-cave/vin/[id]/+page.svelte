@@ -26,7 +26,7 @@
 				Quantité : <span class="font-semibold">{vin?.quantite}</span>
 			</p>
 			{#if vin.commentaire}
-				<div class="alert alert-info mt-2">
+				<div class="alert mt-2">
 					{vin.commentaire}
 				</div>
 			{/if}
