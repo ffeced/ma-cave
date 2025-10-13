@@ -2,34 +2,49 @@
 	import Card from '$lib/components/Card.svelte';
 	import type { Vin } from '@prisma/client';
 
-    let data = $props();
+	let data = $props();
 	let searchQuery = $state('');
-
-    
+	let couleur = $state('');
+	let millesime = $state('');
 
 	// Fonction pour filtrer les vins en fonction de la recherche sur tous les champs
 	const filterVins = (vin: Vin) => {
 		const query = searchQuery.toLowerCase();
 		return (
-			vin.appelation.toLowerCase().includes(query) ||
-			vin.couleur.toLowerCase().includes(query) ||
-			vin.domaine?.nom.toLowerCase().includes(query) ||
-			('' + vin.millesime).toLowerCase().includes(query) ||
-			vin.cuvee.toLowerCase().includes(query)
+			(vin.appelation.toLowerCase().includes(query) ||
+				vin.domaine?.nom.toLowerCase().includes(query) ||
+				('' + vin.millesime).toLowerCase().includes(query) ||
+				vin.cuvee.toLowerCase().includes(query)) &&
+			(couleur === '' || vin.couleur === couleur) &&
+			(millesime === '' || vin.millesime === +millesime)
 		);
 	};
 
-	
-    let filteredVins = $derived(data?.data?.vins.filter(filterVins));
-    
+	let filteredVins = $derived(data?.data?.vins.filter(filterVins));
+	let millesimes = $derived([...new Set(data?.data?.vins.map((vin: Vin) => vin.millesime))].sort());
 </script>
 
-<label class="input input-bordered flex items-center gap-2">
-	<input type="text" class="grow" placeholder="Search" bind:value={searchQuery} />
-	<i class="fa fa-search"></i>
-</label>
 <div class="flex flex-row flex-wrap">
-	{#each  filteredVins as vin, i}
+	<label class="input input-bordered flex items-center gap-2 ml-2">
+		<input type="text" class="grow" placeholder="Recherche" bind:value={searchQuery} />
+		<i class="fa fa-search"></i>
+	</label>
+	<select name="couleur" class="select select-bordered gap-2 ml-2" bind:value={couleur}>
+		<option selected></option>
+		<option>Rouge</option>
+		<option>Blanc</option>
+	</select>
+	<select name="millesime" class="select select-bordered gap-2 ml-2" bind:value={millesime}>
+		<option selected></option>
+		{#each millesimes as annee}
+			<option value={annee}>
+				{annee}
+			</option>
+		{/each}
+	</select>
+</div>
+<div class="flex flex-row flex-wrap">
+	{#each filteredVins as vin, i}
 		<Card {vin}></Card>
 	{/each}
 </div>
