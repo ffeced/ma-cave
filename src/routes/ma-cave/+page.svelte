@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Card from '$lib/components/Card.svelte';
+	import { Couleur } from '$lib/model/couleur';
+
 	import type { Vin } from '@prisma/client';
 
 	let data = $props();
@@ -31,8 +33,9 @@
 	</label>
 	<select name="couleur" class="select select-bordered gap-2 ml-2" bind:value={couleur}>
 		<option selected></option>
-		<option>Rouge</option>
-		<option>Blanc</option>
+		{#each Object.values(Couleur) as color}
+			<option>{color}</option>
+		{/each}
 	</select>
 	<select name="millesime" class="select select-bordered gap-2 ml-2" bind:value={millesime}>
 		<option selected></option>

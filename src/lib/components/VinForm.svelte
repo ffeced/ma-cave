@@ -1,8 +1,13 @@
+<script>
+	import { Couleur } from '$lib/model/couleur';
+</script>
+
 <div>
 	<select name="couleur" class="select select-bordered w-full max-w-48 m-4">
 		<option disabled selected>Type</option>
-		<option>Rouge</option>
-		<option>Blanc</option>
+		{#each Object.values(Couleur) as color}
+			<option>{color}</option>
+		{/each}
 	</select>
 	<input name="domaine" type="text" placeholder="Domaine" class="input input-bordered m-4" />
 	<input name="cuvee" type="text" placeholder="Cuvée" class="input input-bordered m-4" />
