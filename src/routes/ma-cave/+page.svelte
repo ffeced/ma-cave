@@ -27,17 +27,17 @@
 </script>
 
 <div class="flex flex-row flex-wrap">
-	<label class="input input-bordered flex items-center gap-2 ml-2">
+	<label class="input input-bordered flex items-center gap-2 m-2">
 		<input type="text" class="grow" placeholder="Recherche" bind:value={searchQuery} />
 		<i class="fa fa-search"></i>
 	</label>
-	<select name="couleur" class="select select-bordered gap-2 ml-2" bind:value={couleur}>
+	<select name="couleur" class="select select-bordered gap-2 m-2" bind:value={couleur}>
 		<option selected>Couleur</option>
 		{#each Object.values(Couleur) as color}
 			<option>{color}</option>
 		{/each}
 	</select>
-	<select name="millesime" class="select select-bordered gap-2 ml-2" bind:value={millesime}>
+	<select name="millesime" class="select select-bordered gap-2 m-2" bind:value={millesime}>
 		<option selected>Millesime</option>
 		{#each millesimes as annee}
 			<option value={annee}>
