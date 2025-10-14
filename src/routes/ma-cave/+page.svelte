@@ -6,8 +6,8 @@
 
 	let data = $props();
 	let searchQuery = $state('');
-	let couleur = $state('');
-	let millesime = $state('');
+	let couleur = $state('Couleur');
+	let millesime = $state('Millesime');
 
 	// Fonction pour filtrer les vins en fonction de la recherche sur tous les champs
 	const filterVins = (vin: Vin) => {
@@ -17,8 +17,8 @@
 				vin.domaine?.nom.toLowerCase().includes(query) ||
 				('' + vin.millesime).toLowerCase().includes(query) ||
 				vin.cuvee.toLowerCase().includes(query)) &&
-			(couleur === '' || vin.couleur === couleur) &&
-			(millesime === '' || vin.millesime === +millesime)
+			(couleur === 'Couleur' || vin.couleur === couleur) &&
+			(millesime === 'Millesime' || vin.millesime === +millesime)
 		);
 	};
 
@@ -32,13 +32,13 @@
 		<i class="fa fa-search"></i>
 	</label>
 	<select name="couleur" class="select select-bordered gap-2 ml-2" bind:value={couleur}>
-		<option selected></option>
+		<option selected>Couleur</option>
 		{#each Object.values(Couleur) as color}
 			<option>{color}</option>
 		{/each}
 	</select>
 	<select name="millesime" class="select select-bordered gap-2 ml-2" bind:value={millesime}>
-		<option selected></option>
+		<option selected>Millesime</option>
 		{#each millesimes as annee}
 			<option value={annee}>
 				{annee}
