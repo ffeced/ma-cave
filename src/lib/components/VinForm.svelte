@@ -5,14 +5,26 @@
 </script>
 
 <div>
-	<select name="couleur" class="select select-bordered w-full max-w-48 m-4">
-		<option disabled selected>Type</option>
+	<select name="couleur" required class="select select-bordered m-4">
+		<option disabled selected>Type (obligatoire)</option>
 		{#each Object.values(Couleur) as color}
 			<option>{color}</option>
 		{/each}
 	</select>
-	<input name="domaine" type="text" placeholder="Domaine" class="input input-bordered m-4" />
-	<input name="cuvee" type="text" placeholder="Cuvée" class="input input-bordered m-4" />
+	<input
+		name="domaine"
+		type="text"
+		required
+		placeholder="Domaine (obligatoire)"
+		class="input input-bordered m-4"
+	/>
+	<input
+		name="cuvee"
+		type="text"
+		required
+		placeholder="Cuvée (obligatoire)"
+		class="input input-bordered m-4"
+	/>
 </div>
 <div>
 	<input
@@ -40,7 +52,13 @@
 	/>
 </div>
 <div>
-	<input name="quantite" type="number" placeholder="Quantité" class="input input-bordered m-4" />
+	<input
+		name="quantite"
+		type="number"
+		required
+		placeholder="Quantité"
+		class="input input-bordered m-4"
+	/>
 </div>
 <div class="flex flex-col">
 	<label for="avatar" class="mt-4 ml-4">Etiquette</label>
