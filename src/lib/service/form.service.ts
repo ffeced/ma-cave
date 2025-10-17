@@ -48,7 +48,7 @@ export async function getFormData(request: Request, userId: string | undefined):
             },
         },
         imgUrl: avatarUrl,
-        domaine: domaine ? undefined : {
+        domaine: !domaine ? undefined : {
             connectOrCreate: {
                 where: { nom: domaine },
                 create: { nom: domaine },
