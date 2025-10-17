@@ -7,13 +7,17 @@ import { getFormData } from "$lib/service/form.service";
 
 export const load: PageServerLoad = async ({ cookies }) => {
     checkConnection(cookies);
+    return {
+        vignobles: await db.vignoble.findMany()
+    };
 }
 
 
 export const actions = {
-    create: async ({ request }) => {
+    create: async ({ request, cookies }) => {
+        const userId = cookies.get('userId')
 
-        await db.vin.create({data : await getFormData(request)});
+        await db.vin.create({ data: await getFormData(request, userId) });
 
         redirect(302, '/ma-cave');
 

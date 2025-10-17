@@ -9,7 +9,9 @@ export const load: PageServerLoad = async ({ cookies }) => {
     return {
         vins: await db.vin.findMany({
             include: {
-                domaine: true // will include all fields
+                domaine: true,
+                appelation: true,
+                vignoble: true,
             }
         }),
     };

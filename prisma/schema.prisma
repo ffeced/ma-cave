@@ -18,6 +18,7 @@ model User {
   id       Int    @id @default(autoincrement())
   email    String @unique
   password String
+  Vin      Vin[]  @relation("user")
 }
 
 model Domaine {
@@ -26,23 +27,32 @@ model Domaine {
   Vin Vin[]  @relation("domaine")
 }
 
-model Region {
+model Vignoble {
   id  Int    @id @default(autoincrement())
   nom String @unique
-  Vin Vin[]  @relation("region")
+  Vin Vin[]  @relation("vignoble")
+}
+
+model Appelation {
+  id  Int    @id @default(autoincrement())
+  nom String @unique
+  Vin Vin[]  @relation("appelation")
 }
 
 model Vin {
-  id          Int     @id @default(autoincrement())
-  couleur     String
-  millesime   Int
-  domaine     Domaine @relation("domaine", fields: [domaineId], references: [id])
-  domaineId   Int
-  region      Region? @relation("region", fields: [regionId], references: [id])
-  regionId    Int?
-  cuvee       String
-  appelation  String
-  quantite    Int
-  imgUrl      String?
-  commentaire String?
+  id           Int         @id @default(autoincrement())
+  couleur      String
+  user         User        @relation("user", fields: [userId], references: [id])
+  userId       Int
+  millesime    Int
+  domaine      Domaine     @relation("domaine", fields: [domaineId], references: [id])
+  domaineId    Int
+  vignoble     Vignoble?   @relation("vignoble", fields: [vignobleId], references: [id])
+  vignobleId   Int?
+  appelation   Appelation? @relation("appelation", fields: [appelationId], references: [id])
+  appelationId Int?
+  cuvee        String
+  quantite     Int
+  imgUrl       String?
+  commentaire  String?
 }

@@ -1,5 +1,7 @@
 <script>
 	import { Couleur } from '$lib/model/couleur';
+
+	let { vignobles } = $props();
 </script>
 
 <div>
@@ -13,7 +15,18 @@
 	<input name="cuvee" type="text" placeholder="Cuvée" class="input input-bordered m-4" />
 </div>
 <div>
-	<input name="region" type="text" placeholder="Région" class="input input-bordered m-4" />
+	<input
+		name="vignoble"
+		type="text"
+		placeholder="Vignoble"
+		class="input input-bordered m-4"
+		list="vignobles"
+	/>
+	<datalist id="vignobles">
+		{#each vignobles as vignoble}
+			<option value={vignoble.nom}></option>
+		{/each}
+	</datalist>
 	<input name="appelation" type="text" placeholder="Appelation" class="input input-bordered m-4" />
 	<input
 		name="millesime"

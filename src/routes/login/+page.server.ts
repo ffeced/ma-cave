@@ -14,6 +14,9 @@ export const actions = {
                 cookies.set('sessionId', email, {
                     path: '/'
                 });
+                cookies.set('userId', '' + user.id, {
+                    path: '/'
+                });
                 redirect(302, '/ma-cave');
             }
         }

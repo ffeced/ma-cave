@@ -1,12 +1,10 @@
 import { put } from '@vercel/blob';
-import { db } from "$lib/db.server";
 
-
-export async function getFormData(request: Request): Promise<Prisma.VinCreateInput> {
+export async function getFormData(request: Request, userId: string | undefined): Promise<Prisma.VinCreateInput> {
     const data = await request.formData();
     const couleur = data.get('couleur') as string;
     const domaine = data.get('domaine') as string;
-    const region = data.get('region') as string;
+    const vignoble = data.get('vignoble') as string;
     const cuvee = data.get('cuvee') as string;
 
     const appelation = data.get('appelation') as string;
@@ -26,44 +24,34 @@ export async function getFormData(request: Request): Promise<Prisma.VinCreateInp
         avatarUrl = remoteFile.url;
     }
 
-    let monDomaine = await db.domaine.findFirst({
-        where: {
-            nom: domaine
-        }
-    });
-
-    if (!monDomaine) {
-        monDomaine = await db.domaine.create({
-            data: {
-                nom: domaine,
-            },
-        });
-    }
-    let maRegion = null;
-
-    if (region) {
-        maRegion = await db.region.findFirst({
-            where: {
-                nom: region,
-            }
-        });
-    }
     return {
         couleur: couleur,
         cuvee: cuvee,
-        appelation: appelation,
+        appelation: !appelation ? undefined : {
+            connectOrCreate: {
+                where: { nom: appelation },
+                create: { nom: appelation },
+            },
+        },
         millesime: +millesime,
         quantite: +quantite,
         commentaire: commentaire,
-        region: !maRegion ? undefined : {
+        vignoble: !vignoble ? undefined : {
+            connectOrCreate: {
+                where: { nom: vignoble },
+                create: { nom: vignoble },
+            },
+        },
+        user: !userId ? undefined : {
             connect: {
-                id: maRegion.id,
+                id: +userId,
             },
         },
         imgUrl: avatarUrl,
-        domaine: {
-            connect: {
-                id: monDomaine.id,
+        domaine: domaine ? undefined : {
+            connectOrCreate: {
+                where: { nom: domaine },
+                create: { nom: domaine },
             },
         },
     };

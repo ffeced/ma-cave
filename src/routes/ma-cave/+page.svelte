@@ -13,7 +13,7 @@
 	const filterVins = (vin: Vin) => {
 		const query = searchQuery.toLowerCase();
 		return (
-			(vin.appelation.toLowerCase().includes(query) ||
+			(vin.appelation?.nom.toLowerCase().includes(query) ||
 				vin.domaine?.nom.toLowerCase().includes(query) ||
 				('' + vin.millesime).toLowerCase().includes(query) ||
 				vin.cuvee.toLowerCase().includes(query)) &&
