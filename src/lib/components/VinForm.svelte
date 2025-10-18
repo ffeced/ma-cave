@@ -73,5 +73,5 @@
 </div>
 <div>
 	<button type="submit" class="btn btn-primary m-4">Ajouter</button>
-	<button class="btn btn-secondary m-4">Annuler</button>
+	<a href="/ma-cave" class="btn btn-secondary m-4">Annuler</a>
 </div>
