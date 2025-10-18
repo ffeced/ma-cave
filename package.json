@@ -40,6 +40,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"@fortawesome/fontawesome-free": "^7.1.0",
 		"@prisma/client": "^6.17.1",
 		"@sveltejs/adapter-vercel": "^6.0.0",
 		"@vercel/blob": "^2.0.0",

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import '@fortawesome/fontawesome-free/css/all.min.css';
 </script>
 
 <div class="min-h-screen flex flex-col items-center bg-base-100">
