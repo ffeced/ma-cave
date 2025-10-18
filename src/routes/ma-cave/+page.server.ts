@@ -14,9 +14,9 @@ export const load: PageServerLoad = async ({ cookies }) => {
                 userId: +userId,
             },
             include: {
-                domaine: true,
-                appelation: true,
-                vignoble: true,
+                domaine: { select: { nom: true } },
+                vignoble: { select: { nom: true } },
+                appelation: { select: { nom: true } },
             },
         }),
     };

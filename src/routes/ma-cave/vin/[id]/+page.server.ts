@@ -12,9 +12,9 @@ export const load: PageServerLoad = async ({ cookies, params }) => {
                 id: +params.id,
             },
             include: {
-                domaine: {},
-                vignoble: {},
-                appelation: {},
+                domaine: { select: { nom: true } },
+                vignoble: { select: { nom: true } },
+                appelation: { select: { nom: true } },
             }
         }).catch(() => { redirect(302, '/ma-cave'); }),
     };
