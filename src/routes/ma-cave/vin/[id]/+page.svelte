@@ -4,8 +4,10 @@
 	let vin = $state(data.vins);
 </script>
 
-<div class="flex items-center justify-center">
-	<div class="card card-xl bg-base-100 shadow-xl w-full max-w-3xl">
+<div class="w-full bg-base-100 flex items-center justify-center">
+	<div
+		class="card card-xl bg-base-100 shadow-xl w-full max-w-3xl h-[calc(100vh-5rem)] overflow-hidden"
+	>
 		<figure class="w-full">
 			{#if vin.imgUrl}
 				<img src={vin.imgUrl} alt="Etiquette" class="w-full h-full object-contain" />
