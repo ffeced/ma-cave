@@ -45,9 +45,9 @@
 		type="number"
 		placeholder="Millésime"
 		min="1900"
-		max="2024"
+		max="2025"
 		step="1"
-		value="2024"
+		value="2025"
 		class="input input-bordered m-4"
 	/>
 </div>

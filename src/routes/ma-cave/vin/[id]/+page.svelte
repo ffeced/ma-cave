@@ -21,7 +21,7 @@
 				<span class="badge badge-primary badge-lg">{vin?.millesime}</span>
 				<span class="badge badge-secondary badge-lg capitalize">{vin.couleur}</span>
 			</div>
-			<p class="text-lg text-gray-600">{vin?.appelation}</p>
+			<p class="text-lg text-gray-600">{vin?.appelation?.nom}</p>
 			<p class="text-md text-gray-500 mb-2">
 				Quantité : <span class="font-semibold">{vin?.quantite}</span>
 			</p>

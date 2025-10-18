@@ -15,9 +15,9 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
 export const actions = {
     create: async ({ request, cookies }) => {
-        const userId = cookies.get('userId')
+        const userId = cookies.get('userId') || '';
 
-        await db.vin.create({ data: await getFormData(request, userId) });
+        await db.vin.create({ data: await getFormData(request, +userId) });
 
         redirect(302, '/ma-cave');
 

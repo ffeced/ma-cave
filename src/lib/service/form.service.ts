@@ -1,6 +1,6 @@
 import { put } from '@vercel/blob';
 
-export async function getFormData(request: Request, userId: string | undefined): Promise<Prisma.VinCreateInput> {
+export async function getFormData(request: Request, userId: number): Promise<Prisma.VinCreateInput> {
     const data = await request.formData();
     const couleur = data.get('couleur') as string;
     const domaine = data.get('domaine') as string;
@@ -50,8 +50,8 @@ export async function getFormData(request: Request, userId: string | undefined):
         imgUrl: avatarUrl,
         domaine: !domaine ? undefined : {
             connectOrCreate: {
-                where: { nom: domaine },
-                create: { nom: domaine },
+                where: { nom: domaine, userId: userId },
+                create: { nom: domaine, userId: userId },
             },
         },
     };
