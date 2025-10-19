@@ -7,6 +7,6 @@
 
 <div class="flex flex-col items-center justify-center">
 	<form method="POST" enctype="multipart/form-data" action="?/create">
-		<VinForm vignobles={data.vignobles} />
+		<VinForm vignobles={data.vignobles} domaines={data.domaines} appelations={data.appelation} />
 	</form>
 </div>

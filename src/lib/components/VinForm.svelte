@@ -1,7 +1,7 @@
 <script>
 	import { Couleur } from '$lib/model/couleur';
 
-	let { vignobles } = $props();
+	let { vignobles, domaines, appelations } = $props();
 </script>
 
 <div>
@@ -17,7 +17,13 @@
 		required
 		placeholder="Domaine (obligatoire)"
 		class="input input-bordered m-4"
+		list="domaines"
 	/>
+	<datalist id="domaines">
+		{#each domaines as domaine}
+			<option value={domaine.nom}></option>
+		{/each}
+	</datalist>
 	<input
 		name="cuvee"
 		type="text"
@@ -49,7 +55,13 @@
 		step="1"
 		value="2025"
 		class="input input-bordered m-4"
+		list="appelations"
 	/>
+	<datalist id="appelations">
+		{#each appelations as appelation}
+			<option value={appelation.nom}></option>
+		{/each}
+	</datalist>
 </div>
 <div>
 	<input
