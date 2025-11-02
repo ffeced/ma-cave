@@ -9,14 +9,16 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
     const userId = cookies.get('userId') || '';
 
+    const vignobles$ = db.vignoble.findMany();
+    const domaines$ = db.domaine.findMany({ where: { userId: +userId } });
+    const appelations$ = db.appelation.findMany();
+
+    const [vignobles, domaines, appelations] = await Promise.all([vignobles$, domaines$, appelations$]);
+
     return {
-        vignobles: await db.vignoble.findMany(),
-        domaines: await db.domaine.findMany({
-            where: {
-                userId: +userId
-            }
-        }),
-        appelation: await db.appelation.findMany(),
+        vignobles,
+        domaines,
+        appelations,
     };
 }
 

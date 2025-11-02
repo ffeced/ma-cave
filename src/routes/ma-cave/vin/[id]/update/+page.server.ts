@@ -9,6 +9,30 @@ export const load: PageServerLoad = async ({ cookies, params }) => {
 
     const userId = cookies.get('userId') || '';
 
+    const vin$ = db.vin.findUnique({
+        where: {
+            id: +params.id,
+        },
+        include: {
+            domaine: { select: { nom: true } },
+            vignoble: { select: { nom: true } },
+            appelation: { select: { nom: true } },
+        }
+    });
+
+    const vignobles$ = db.vignoble.findMany();
+    const domaines$ = db.domaine.findMany({ where: { userId: +userId } });
+    const appelations$ = db.appelation.findMany();
+
+    const [vin, vignobles, domaines, appelations] = await Promise.all([vin$, vignobles$, domaines$, appelations$]);
+
+    return {
+        vin,
+        vignobles,
+        domaines,
+        appelations,
+    };
+
     return {
         vin: await db.vin.findUnique({
             where: {
