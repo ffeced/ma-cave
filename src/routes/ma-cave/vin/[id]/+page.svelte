@@ -34,7 +34,8 @@
 				</div>
 			{/if}
 			<div class="card-actions justify-end mt-4">
-				<a href="/ma-cave" class="btn btn-primary">Retour à la cave</a>
+				<a href="/ma-cave/vin/{vin.id}/update" class="btn btn-primary">Modifier</a>
+				<a href="/ma-cave" class="btn btn-secondary">Retour à la cave</a>
 			</div>
 		</div>
 	</div>

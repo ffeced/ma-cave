@@ -25,9 +25,9 @@ export const actions = {
     create: async ({ request, cookies }) => {
         const userId = cookies.get('userId') || '';
 
-        await db.vin.create({ data: await getFormData(request, +userId) });
+        const vin = await db.vin.create({ data: await getFormData(request, +userId) });
 
-        redirect(302, '/ma-cave');
+        redirect(302, '/ma-cave/vin/' + vin.id);
 
     },
 };
