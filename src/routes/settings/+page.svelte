@@ -1,5 +1,7 @@
 <script lang="ts">
-	let data = $props();
+	import type { PageData } from './$types';
+
+	let params: { data: PageData } = $props();
 </script>
 
-<h1>Utilisateur connecté : {data.conectedUser}</h1>
+<h1>Utilisateur connecté : {params.data.connectedUser}</h1>

@@ -5,6 +5,6 @@ export const load: PageServerLoad = async ({ cookies }) => {
     checkConnection(cookies);
 
     return {
-        conectedUser: cookies.get('sessionId'),
+        connectedUser: cookies.get('sessionId'),
     };
 } 
