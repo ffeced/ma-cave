@@ -1,7 +1,21 @@
 <script lang="ts">
+	import Waiting from '$lib/components/Waiting.svelte';
 	import '../app.css';
 	import '@fortawesome/fontawesome-free/css/all.min.css';
+	import { showWaiting, hideWaiting } from '$lib/stores/waiting';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
+
+	let { children } = $props();
+
+	beforeNavigate(() => {
+		showWaiting();
+	});
+	afterNavigate(() => {
+		hideWaiting();
+	});
 </script>
+
+<Waiting />
 
 <div class="min-h-screen flex flex-col items-center bg-base-100">
 	<div class="w-full max-w-7xl mx-auto">
@@ -29,6 +43,6 @@
 	</div>
 
 	<div class="w-full max-w-7xl mx-auto flex flex-col justify-center">
-		<slot />
+		{@render children?.()}
 	</div>
 </div>
