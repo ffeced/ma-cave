@@ -24,7 +24,13 @@
 
 	let filteredVins = $derived(data?.data?.vins.filter(filterVins));
 	let millesimes = $derived(
-		[...new Set(data?.data?.vins.map((vin: Vin) => vin?.bouteilles?.millesime))].sort()
+		[
+			...new Set(
+				data?.data?.vins
+					.map((vin: Vin) => vin?.bouteilles?.map((bouteille: Bouteille) => bouteille.millesime))
+					.flat()
+			)
+		].sort()
 	);
 </script>
 
