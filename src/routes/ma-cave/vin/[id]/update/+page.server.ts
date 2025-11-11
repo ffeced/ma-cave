@@ -32,26 +32,6 @@ export const load: PageServerLoad = async ({ cookies, params }) => {
         domaines,
         appelations,
     };
-
-    return {
-        vin: await db.vin.findUnique({
-            where: {
-                id: +params.id,
-            },
-            include: {
-                domaine: { select: { nom: true } },
-                vignoble: { select: { nom: true } },
-                appelation: { select: { nom: true } },
-            }
-        }),
-        vignobles: await db.vignoble.findMany(),
-        domaines: await db.domaine.findMany({
-            where: {
-                userId: +userId
-            }
-        }),
-        appelation: await db.appelation.findMany(),
-    };
 }
 
 

@@ -9,8 +9,6 @@
 	let cuvee = $state(vin?.cuvee ?? '');
 	let vignoble = $state(vin?.vignoble?.nom ?? vin?.vignoble ?? '');
 	let appelation = $state(vin?.appelation?.nom ?? vin?.appelation ?? '');
-	let millesime = $state(vin?.millesime ?? new Date().getFullYear());
-	let quantite = $state(vin?.quantite ?? 1);
 	let commentaire = $state(vin?.commentaire ?? '');
 	let existingImgUrl = $state(vin?.imgUrl ?? '');
 </script>
@@ -71,32 +69,11 @@
 		bind:value={appelation}
 	/>
 
-	<input
-		name="millesime"
-		type="number"
-		placeholder="Millésime"
-		min="1900"
-		max="2099"
-		step="1"
-		class="input input-bordered m-4"
-		bind:value={millesime}
-	/>
 	<datalist id="appelations">
 		{#each appelations as a}
 			<option value={a.nom}></option>
 		{/each}
 	</datalist>
-</div>
-
-<div>
-	<input
-		name="quantite"
-		type="number"
-		required
-		placeholder="Quantité"
-		class="input input-bordered m-4"
-		bind:value={quantite}
-	/>
 </div>
 
 <div class="flex flex-col">

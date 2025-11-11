@@ -14,9 +14,8 @@
 	</figure>
 	<div class="card-body">
 		<h2 class="card-title">{vin?.domaine?.nom} {vin?.cuvee}</h2>
-		<h3>{vin?.millesime} - {vin.couleur}</h3>
+		<h3>{vin.couleur}</h3>
 		<p>{vin?.appelation?.nom}</p>
-		Quantité : {vin?.quantite}
 		<div class="card-actions justify-end">
 			<a href="/ma-cave/vin/{vin.id}" class="btn btn-primary">Voir</a>
 		</div>

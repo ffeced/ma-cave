@@ -47,15 +47,24 @@ model Vin {
   couleur      String
   user         User        @relation("user", fields: [userId], references: [id])
   userId       Int
-  millesime    Int
   domaine      Domaine     @relation("domaine", fields: [domaineId], references: [id])
   domaineId    Int
   vignoble     Vignoble?   @relation("vignoble", fields: [vignobleId], references: [id])
   vignobleId   Int?
   appelation   Appelation? @relation("appelation", fields: [appelationId], references: [id])
   appelationId Int?
+  bouteilles   Bouteille[] @relation("bouteille")
   cuvee        String
-  quantite     Int
   imgUrl       String?
   commentaire  String?
+}
+
+model Bouteille {
+  id        Int @id @default(autoincrement())
+  millesime Int
+  quantite  Int
+  vin       Vin @relation("bouteille", fields: [vinId], references: [id])
+  vinId     Int
+
+  @@unique([vinId, millesime])
 }

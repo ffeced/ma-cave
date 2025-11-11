@@ -18,16 +18,12 @@
 		</figure>
 		<div class="card-body">
 			<div class="flex gap-2 mb-2">
-				<span class="badge badge-primary badge-lg">{vin?.millesime}</span>
 				<span><i class="fa-solid fa-wine-bottle fa-2xl"></i></span>
 			</div>
 			<h2 class="card-title text-2xl">
 				{vin?.domaine?.nom} <span class="font-normal">{vin?.cuvee}</span>
 			</h2>
 			<p class="text-lg text-gray-600">{vin?.appelation?.nom}</p>
-			<p class="text-md text-gray-500 mb-2">
-				Quantité : <span class="font-semibold">{vin?.quantite}</span>
-			</p>
 			{#if vin.commentaire}
 				<div class="alert mt-2">
 					{vin.commentaire}

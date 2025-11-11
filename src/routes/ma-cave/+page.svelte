@@ -2,7 +2,7 @@
 	import Card from '$lib/components/Card.svelte';
 	import { Couleur } from '$lib/model/couleur';
 
-	import type { Vin } from '@prisma/client';
+	import type { Bouteille, Vin } from '@prisma/client';
 
 	let data = $props();
 	let searchQuery = $state('');
@@ -15,15 +15,17 @@
 		return (
 			(vin.appelation?.nom.toLowerCase().includes(query) ||
 				vin.domaine?.nom.toLowerCase().includes(query) ||
-				('' + vin.millesime).toLowerCase().includes(query) ||
 				vin.cuvee.toLowerCase().includes(query)) &&
 			(couleur === 'Couleur' || vin.couleur === couleur) &&
-			(millesime === 'Millesime' || vin.millesime === +millesime)
+			(millesime === 'Millesime' ||
+				vin.bouteilles?.some((bouteille: Bouteille) => bouteille.millesime === +millesime))
 		);
 	};
 
 	let filteredVins = $derived(data?.data?.vins.filter(filterVins));
-	let millesimes = $derived([...new Set(data?.data?.vins.map((vin: Vin) => vin.millesime))].sort());
+	let millesimes = $derived(
+		[...new Set(data?.data?.vins.map((vin: Vin) => vin?.bouteilles?.millesime))].sort()
+	);
 </script>
 
 <div class="min-h-full px-6 py-12 lg:px-8">

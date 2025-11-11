@@ -17,6 +17,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
                 domaine: { select: { nom: true } },
                 vignoble: { select: { nom: true } },
                 appelation: { select: { nom: true } },
+                bouteilles: true,
             },
         }),
     };

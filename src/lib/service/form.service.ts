@@ -8,8 +8,6 @@ export async function getFormData(request: Request, userId: number): Promise<Pri
     const cuvee = data.get('cuvee') as string;
 
     const appelation = data.get('appelation') as string;
-    const millesime = data.get('millesime') as string;
-    const quantite = data.get('quantite') as string;
     const commentaire = data.get('commentaire') as string;
     const avatar = data.get('avatar') as File | null;
 
@@ -33,8 +31,6 @@ export async function getFormData(request: Request, userId: number): Promise<Pri
                 create: { nom: appelation },
             },
         },
-        millesime: +millesime,
-        quantite: +quantite,
         commentaire: commentaire,
         vignoble: !vignoble ? undefined : {
             connectOrCreate: {

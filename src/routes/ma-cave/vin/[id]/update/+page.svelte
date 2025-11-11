@@ -11,7 +11,7 @@
 			vin={data.vin}
 			vignobles={data.vignobles}
 			domaines={data.domaines}
-			appelations={data.appelation}
+			appelations={data.appelations}
 		/>
 	</form>
 </div>
