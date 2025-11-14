@@ -16,7 +16,10 @@
 </script>
 
 <Waiting />
-
+<svelte:head>
+	<title>Ma Cave</title>
+	<link rel="icon" type="image/svg+xml" href="/wine-bottle-solid-full.svg" />
+</svelte:head>
 <div class="min-h-screen flex flex-col items-center bg-base-100">
 	<div class="w-full max-w-7xl mx-auto">
 		<div class="navbar bg-base-100 max-w-6xl">
