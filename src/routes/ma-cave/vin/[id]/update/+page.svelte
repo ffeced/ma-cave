@@ -13,5 +13,9 @@
 			domaines={data.domaines}
 			appelations={data.appelations}
 		/>
+		<div>
+			<button type="submit" class="btn btn-primary m-4">Modifier</button>
+			<a href="/ma-cave" class="btn btn-secondary m-4">Annuler</a>
+		</div>
 	</form>
 </div>

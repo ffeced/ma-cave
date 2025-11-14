@@ -97,8 +97,3 @@
 		bind:value={commentaire}
 	></textarea>
 </div>
-
-<div>
-	<button type="submit" class="btn btn-primary m-4">Ajouter</button>
-	<a href="/ma-cave" class="btn btn-secondary m-4">Annuler</a>
-</div>
