@@ -17,19 +17,26 @@
 			{/if}
 		</figure>
 		<div class="card-body">
-			<div class="flex gap-2 mb-2">
-				<span><i class="fa-solid fa-wine-bottle fa-2xl"></i></span>
-			</div>
 			<h2 class="card-title text-2xl">
 				{vin?.domaine?.nom} <span class="font-normal">{vin?.cuvee}</span>
 			</h2>
 			<p class="text-lg text-gray-600">{vin?.appelation?.nom}</p>
+			<div>
+				{#each vin.bouteilles as bouteille}
+					<a href="/ma-cave/vin/{vin.id}/bouteille/{bouteille.id}" class="btn btn-accent m-1"
+						>{bouteille.millesime} x{bouteille.quantite}</a
+					>
+				{/each}
+			</div>
 			{#if vin.commentaire}
 				<div class="alert mt-2">
 					{vin.commentaire}
 				</div>
 			{/if}
 			<div class="card-actions justify-end mt-4">
+				<a href="/ma-cave/vin/{vin.id}/bouteille/new" class="btn btn-primary"
+					>Ajouter une bouteille</a
+				>
 				<a href="/ma-cave/vin/{vin.id}/update" class="btn btn-primary">Modifier</a>
 				<a href="/ma-cave" class="btn btn-secondary">Retour à la cave</a>
 			</div>

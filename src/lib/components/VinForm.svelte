@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { Couleur } from '$lib/model/couleur';
 
 	let { vin, vignobles, domaines, appelations } = $props();

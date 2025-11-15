@@ -15,6 +15,7 @@ export const load: PageServerLoad = async ({ cookies, params }) => {
                 domaine: { select: { nom: true } },
                 vignoble: { select: { nom: true } },
                 appelation: { select: { nom: true } },
+                bouteilles: true,
             }
         }).catch(() => { redirect(302, '/ma-cave'); }),
     };

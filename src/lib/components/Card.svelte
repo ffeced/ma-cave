@@ -16,6 +16,13 @@
 		<h2 class="card-title">{vin?.domaine?.nom} {vin?.cuvee}</h2>
 		<h3>{vin.couleur}</h3>
 		<p>{vin?.appelation?.nom}</p>
+		<div>
+			{#each vin.bouteilles as bouteille}
+				<a href="/ma-cave/vin/{vin.id}/bouteille/{bouteille.id}" class="btn btn-accent m-1"
+					>{bouteille.millesime} x{bouteille.quantite}</a
+				>
+			{/each}
+		</div>
 		<div class="card-actions justify-end">
 			<a href="/ma-cave/vin/{vin.id}" class="btn btn-primary">Voir</a>
 		</div>
