@@ -21,7 +21,7 @@
 >
 	<option selected value={'0,75L'}>{'0,75L'}</option>
 	<option value={'1,5L'}>{'1,5L'}</option>
-	<option value={'0,37L'}>{'0,37L'}</option>
+	<option value={'0,375L'}>{'0,375L'}</option>
 </select>
 
 <input
