@@ -60,11 +60,13 @@ model Vin {
 }
 
 model Bouteille {
-  id        Int @id @default(autoincrement())
-  millesime Int
-  quantite  Int
-  vin       Vin @relation("bouteille", fields: [vinId], references: [id])
-  vinId     Int
+  id          Int      @id @default(autoincrement())
+  millesime   Int
+  quantite    Int
+  vin         Vin      @relation("bouteille", fields: [vinId], references: [id])
+  vinId       Int
+  volume      String?
+  commentaire String?
 
   @@unique([vinId, millesime])
 }
