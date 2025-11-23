@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BouteilleButton from '$lib/components/BouteilleButton.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -23,9 +24,7 @@
 			<p class="text-lg text-gray-600">{vin?.appelation?.nom}</p>
 			<div>
 				{#each vin.bouteilles as bouteille}
-					<a href="/ma-cave/vin/{vin.id}/bouteille/{bouteille.id}" class="btn btn-accent m-1"
-						>{bouteille.millesime} x{bouteille.quantite}</a
-					>
+					<BouteilleButton {vin} {bouteille}></BouteilleButton>
 				{/each}
 			</div>
 			{#if vin.commentaire}

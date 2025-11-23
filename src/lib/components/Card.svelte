@@ -1,4 +1,6 @@
 <script lang="ts">
+	import BouteilleButton from './BouteilleButton.svelte';
+
 	import type { Vin } from '@prisma/client';
 
 	export let vin: Vin;
@@ -18,9 +20,7 @@
 		<p>{vin?.appelation?.nom}</p>
 		<div>
 			{#each vin.bouteilles as bouteille}
-				<a href="/ma-cave/vin/{vin.id}/bouteille/{bouteille.id}" class="btn btn-accent m-1"
-					>{bouteille.millesime} x{bouteille.quantite}</a
-				>
+				<BouteilleButton {vin} {bouteille}></BouteilleButton>
 			{/each}
 		</div>
 		<div class="card-actions justify-end">
