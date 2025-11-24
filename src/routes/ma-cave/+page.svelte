@@ -8,6 +8,7 @@
 	let searchQuery = $state('');
 	let couleur = $state('Couleur');
 	let millesime = $state('Millesime');
+	let volume = $state('Volume');
 
 	// Fonction pour filtrer les vins en fonction de la recherche sur tous les champs
 	const filterVins = (vin: Vin) => {
@@ -18,7 +19,9 @@
 				vin.cuvee.toLowerCase().includes(query)) &&
 			(couleur === 'Couleur' || vin.couleur === couleur) &&
 			(millesime === 'Millesime' ||
-				vin.bouteilles?.some((bouteille: Bouteille) => bouteille.millesime === +millesime))
+				vin.bouteilles?.some((bouteille: Bouteille) => bouteille.millesime === +millesime)) &&
+			(volume === 'Volume' ||
+				vin.bouteilles?.some((bouteille: Bouteille) => bouteille.volume === volume))
 		);
 	};
 
@@ -28,6 +31,16 @@
 			...new Set(
 				data?.data?.vins
 					.map((vin: Vin) => vin?.bouteilles?.map((bouteille: Bouteille) => bouteille.millesime))
+					.flat()
+			)
+		].sort()
+	);
+
+	let volumes = $derived(
+		[
+			...new Set(
+				data?.data?.vins
+					.map((vin: Vin) => vin?.bouteilles?.map((bouteille: Bouteille) => bouteille.volume))
 					.flat()
 			)
 		].sort()
@@ -51,6 +64,14 @@
 			{#each millesimes as annee}
 				<option value={annee}>
 					{annee}
+				</option>
+			{/each}
+		</select>
+		<select name="volume" class="select select-bordered gap-2 m-2" bind:value={volume}>
+			<option selected>Volume</option>
+			{#each volumes as vol}
+				<option value={vol}>
+					{vol}
 				</option>
 			{/each}
 		</select>
