@@ -3,7 +3,7 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	let vin = $state(data.vins);
+	let vin = $derived(data.vins);
 </script>
 
 <div class="w-full bg-base-100 flex items-center justify-center">
