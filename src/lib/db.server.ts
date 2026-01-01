@@ -1,4 +1,9 @@
-import { PrismaClient } from '@prisma/client'
+import 'dotenv/config'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { env } from "prisma/config";
+import { PrismaClient } from "../generated/client";
+
 
 // expose a singleton
-export const db = new PrismaClient();
+const adapter = new PrismaPg({ connectionString: env("POSTGRES_PRISMA_URL") });
+export const db = new PrismaClient({ adapter });
