@@ -17,8 +17,8 @@ import type * as Prisma from "./prismaNamespace"
 
 const config: runtime.GetPrismaClientConfig = {
   "previewFeatures": [],
-  "clientVersion": "7.2.0",
-  "engineVersion": "0c8ef2ce45c83248ab3df073180d5eda9e8be7a3",
+  "clientVersion": "7.3.0",
+  "engineVersion": "9d6ad21cbbceab97458517b147a6a09ff43aa735",
   "activeProvider": "postgresql",
   "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id       Int       @id @default(autoincrement())\n  email    String    @unique\n  password String\n  Vin      Vin[]     @relation(\"user\")\n  Domaine  Domaine[] @relation(\"userDomaine\")\n}\n\nmodel Domaine {\n  id     Int    @id @default(autoincrement())\n  nom    String @unique\n  user   User   @relation(\"userDomaine\", fields: [userId], references: [id])\n  userId Int\n  Vin    Vin[]  @relation(\"domaine\")\n}\n\nmodel Vignoble {\n  id  Int    @id @default(autoincrement())\n  nom String @unique\n  Vin Vin[]  @relation(\"vignoble\")\n}\n\nmodel Appelation {\n  id  Int    @id @default(autoincrement())\n  nom String @unique\n  Vin Vin[]  @relation(\"appelation\")\n}\n\nmodel Vin {\n  id           Int         @id @default(autoincrement())\n  couleur      String\n  user         User        @relation(\"user\", fields: [userId], references: [id])\n  userId       Int\n  domaine      Domaine     @relation(\"domaine\", fields: [domaineId], references: [id])\n  domaineId    Int\n  vignoble     Vignoble?   @relation(\"vignoble\", fields: [vignobleId], references: [id])\n  vignobleId   Int?\n  appelation   Appelation? @relation(\"appelation\", fields: [appelationId], references: [id])\n  appelationId Int?\n  bouteilles   Bouteille[] @relation(\"bouteille\")\n  cuvee        String\n  imgUrl       String?\n  commentaire  String?\n}\n\nmodel Bouteille {\n  id          Int     @id @default(autoincrement())\n  millesime   Int\n  quantite    Int\n  vin         Vin     @relation(\"bouteille\", fields: [vinId], references: [id])\n  vinId       Int\n  volume      String?\n  commentaire String?\n\n  @@unique([vinId, millesime])\n}\n",
   "runtimeDataModel": {
@@ -37,12 +37,14 @@ async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Modul
 }
 
 config.compilerWasm = {
-  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_bg.postgresql.mjs"),
+  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_fast_bg.postgresql.mjs"),
 
   getQueryCompilerWasmModule: async () => {
-    const { wasm } = await import("@prisma/client/runtime/query_compiler_bg.postgresql.wasm-base64.mjs")
+    const { wasm } = await import("@prisma/client/runtime/query_compiler_fast_bg.postgresql.wasm-base64.mjs")
     return await decodeBase64AsWasm(wasm)
-  }
+  },
+
+  importName: "./query_compiler_fast_bg.js"
 }
 
 
