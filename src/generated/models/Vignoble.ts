@@ -171,7 +171,7 @@ export type VignobleGroupByOutputType = {
   _max: VignobleMaxAggregateOutputType | null
 }
 
-type GetVignobleGroupByPayload<T extends VignobleGroupByArgs> = Prisma.PrismaPromise<
+export type GetVignobleGroupByPayload<T extends VignobleGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<VignobleGroupByOutputType, T['by']> &
       {
@@ -1033,6 +1033,11 @@ export type VignobleFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Skip the first `n` Vignobles.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Vignobles.
+   */
   distinct?: Prisma.VignobleScalarFieldEnum | Prisma.VignobleScalarFieldEnum[]
 }
 

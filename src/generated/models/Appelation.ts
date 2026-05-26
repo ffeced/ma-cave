@@ -171,7 +171,7 @@ export type AppelationGroupByOutputType = {
   _max: AppelationMaxAggregateOutputType | null
 }
 
-type GetAppelationGroupByPayload<T extends AppelationGroupByArgs> = Prisma.PrismaPromise<
+export type GetAppelationGroupByPayload<T extends AppelationGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AppelationGroupByOutputType, T['by']> &
       {
@@ -1033,6 +1033,11 @@ export type AppelationFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` Appelations.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Appelations.
+   */
   distinct?: Prisma.AppelationScalarFieldEnum | Prisma.AppelationScalarFieldEnum[]
 }
 

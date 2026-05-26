@@ -211,7 +211,7 @@ export type BouteilleGroupByOutputType = {
   _max: BouteilleMaxAggregateOutputType | null
 }
 
-type GetBouteilleGroupByPayload<T extends BouteilleGroupByArgs> = Prisma.PrismaPromise<
+export type GetBouteilleGroupByPayload<T extends BouteilleGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<BouteilleGroupByOutputType, T['by']> &
       {
@@ -1220,6 +1220,11 @@ export type BouteilleFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Skip the first `n` Bouteilles.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Bouteilles.
+   */
   distinct?: Prisma.BouteilleScalarFieldEnum | Prisma.BouteilleScalarFieldEnum[]
 }
 

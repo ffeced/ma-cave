@@ -236,7 +236,7 @@ export type VinGroupByOutputType = {
   _max: VinMaxAggregateOutputType | null
 }
 
-type GetVinGroupByPayload<T extends VinGroupByArgs> = Prisma.PrismaPromise<
+export type GetVinGroupByPayload<T extends VinGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<VinGroupByOutputType, T['by']> &
       {
@@ -1902,6 +1902,11 @@ export type VinFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Skip the first `n` Vins.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Vins.
+   */
   distinct?: Prisma.VinScalarFieldEnum | Prisma.VinScalarFieldEnum[]
 }
 

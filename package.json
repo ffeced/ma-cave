@@ -40,8 +40,8 @@
 	"type": "module",
 	"dependencies": {
 		"@fortawesome/fontawesome-free": "^7.2.0",
-		"@prisma/adapter-pg": "^7.3.0",
-		"@prisma/client": "^7.3.0",
+		"@prisma/adapter-pg": "^7.8.0",
+		"@prisma/client": "^7.8.0",
 		"@sveltejs/adapter-vercel": "^6.3.3",
 		"@vercel/blob": "^2.4.0",
 		"svelte-eslint-parser": "^1.6.1",
