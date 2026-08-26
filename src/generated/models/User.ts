@@ -202,6 +202,7 @@ export type UserWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   Vin?: Prisma.VinListRelationFilter
   Domaine?: Prisma.DomaineListRelationFilter
+  Session?: Prisma.SessionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -210,6 +211,7 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   Vin?: Prisma.VinOrderByRelationAggregateInput
   Domaine?: Prisma.DomaineOrderByRelationAggregateInput
+  Session?: Prisma.SessionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -221,6 +223,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringFilter<"User"> | string
   Vin?: Prisma.VinListRelationFilter
   Domaine?: Prisma.DomaineListRelationFilter
+  Session?: Prisma.SessionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -248,6 +251,7 @@ export type UserCreateInput = {
   password: string
   Vin?: Prisma.VinCreateNestedManyWithoutUserInput
   Domaine?: Prisma.DomaineCreateNestedManyWithoutUserInput
+  Session?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -256,6 +260,7 @@ export type UserUncheckedCreateInput = {
   password: string
   Vin?: Prisma.VinUncheckedCreateNestedManyWithoutUserInput
   Domaine?: Prisma.DomaineUncheckedCreateNestedManyWithoutUserInput
+  Session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -263,6 +268,7 @@ export type UserUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   Vin?: Prisma.VinUpdateManyWithoutUserNestedInput
   Domaine?: Prisma.DomaineUpdateManyWithoutUserNestedInput
+  Session?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -271,6 +277,7 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   Vin?: Prisma.VinUncheckedUpdateManyWithoutUserNestedInput
   Domaine?: Prisma.DomaineUncheckedUpdateManyWithoutUserNestedInput
+  Session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -333,6 +340,20 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type UserCreateNestedOneWithoutSessionInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionInput, Prisma.UserUncheckedCreateWithoutSessionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSessionNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionInput, Prisma.UserUncheckedCreateWithoutSessionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionInput
+  upsert?: Prisma.UserUpsertWithoutSessionInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionInput, Prisma.UserUpdateWithoutSessionInput>, Prisma.UserUncheckedUpdateWithoutSessionInput>
+}
+
 export type UserCreateNestedOneWithoutDomaineInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutDomaineInput, Prisma.UserUncheckedCreateWithoutDomaineInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutDomaineInput
@@ -361,10 +382,57 @@ export type UserUpdateOneRequiredWithoutVinNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVinInput, Prisma.UserUpdateWithoutVinInput>, Prisma.UserUncheckedUpdateWithoutVinInput>
 }
 
+export type UserCreateWithoutSessionInput = {
+  email: string
+  password: string
+  Vin?: Prisma.VinCreateNestedManyWithoutUserInput
+  Domaine?: Prisma.DomaineCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSessionInput = {
+  id?: number
+  email: string
+  password: string
+  Vin?: Prisma.VinUncheckedCreateNestedManyWithoutUserInput
+  Domaine?: Prisma.DomaineUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSessionInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionInput, Prisma.UserUncheckedCreateWithoutSessionInput>
+}
+
+export type UserUpsertWithoutSessionInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionInput, Prisma.UserUncheckedUpdateWithoutSessionInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionInput, Prisma.UserUncheckedCreateWithoutSessionInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionInput, Prisma.UserUncheckedUpdateWithoutSessionInput>
+}
+
+export type UserUpdateWithoutSessionInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  Vin?: Prisma.VinUpdateManyWithoutUserNestedInput
+  Domaine?: Prisma.DomaineUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  Vin?: Prisma.VinUncheckedUpdateManyWithoutUserNestedInput
+  Domaine?: Prisma.DomaineUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutDomaineInput = {
   email: string
   password: string
   Vin?: Prisma.VinCreateNestedManyWithoutUserInput
+  Session?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDomaineInput = {
@@ -372,6 +440,7 @@ export type UserUncheckedCreateWithoutDomaineInput = {
   email: string
   password: string
   Vin?: Prisma.VinUncheckedCreateNestedManyWithoutUserInput
+  Session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDomaineInput = {
@@ -394,6 +463,7 @@ export type UserUpdateWithoutDomaineInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   Vin?: Prisma.VinUpdateManyWithoutUserNestedInput
+  Session?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDomaineInput = {
@@ -401,12 +471,14 @@ export type UserUncheckedUpdateWithoutDomaineInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   Vin?: Prisma.VinUncheckedUpdateManyWithoutUserNestedInput
+  Session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVinInput = {
   email: string
   password: string
   Domaine?: Prisma.DomaineCreateNestedManyWithoutUserInput
+  Session?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVinInput = {
@@ -414,6 +486,7 @@ export type UserUncheckedCreateWithoutVinInput = {
   email: string
   password: string
   Domaine?: Prisma.DomaineUncheckedCreateNestedManyWithoutUserInput
+  Session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVinInput = {
@@ -436,6 +509,7 @@ export type UserUpdateWithoutVinInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   Domaine?: Prisma.DomaineUpdateManyWithoutUserNestedInput
+  Session?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVinInput = {
@@ -443,6 +517,7 @@ export type UserUncheckedUpdateWithoutVinInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   Domaine?: Prisma.DomaineUncheckedUpdateManyWithoutUserNestedInput
+  Session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -453,11 +528,13 @@ export type UserUncheckedUpdateWithoutVinInput = {
 export type UserCountOutputType = {
   Vin: number
   Domaine: number
+  Session: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Vin?: boolean | UserCountOutputTypeCountVinArgs
   Domaine?: boolean | UserCountOutputTypeCountDomaineArgs
+  Session?: boolean | UserCountOutputTypeCountSessionArgs
 }
 
 /**
@@ -484,6 +561,13 @@ export type UserCountOutputTypeCountDomaineArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.DomaineWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -491,6 +575,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   Vin?: boolean | Prisma.User$VinArgs<ExtArgs>
   Domaine?: boolean | Prisma.User$DomaineArgs<ExtArgs>
+  Session?: boolean | Prisma.User$SessionArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -516,6 +601,7 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Vin?: boolean | Prisma.User$VinArgs<ExtArgs>
   Domaine?: boolean | Prisma.User$DomaineArgs<ExtArgs>
+  Session?: boolean | Prisma.User$SessionArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -526,6 +612,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     Vin: Prisma.$VinPayload<ExtArgs>[]
     Domaine: Prisma.$DomainePayload<ExtArgs>[]
+    Session: Prisma.$SessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -927,6 +1014,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Vin<T extends Prisma.User$VinArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$VinArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Domaine<T extends Prisma.User$DomaineArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$DomaineArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DomainePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Session<T extends Prisma.User$SessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$SessionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1397,6 +1485,30 @@ export type User$DomaineArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.DomaineScalarFieldEnum | Prisma.DomaineScalarFieldEnum[]
+}
+
+/**
+ * User.Session
+ */
+export type User$SessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
 }
 
 /**

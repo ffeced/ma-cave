@@ -19,6 +19,16 @@ model User {
   password String
   Vin      Vin[]     @relation("user")
   Domaine  Domaine[] @relation("userDomaine")
+  Session  Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 }
 
 model Domaine {

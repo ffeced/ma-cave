@@ -1,9 +1,9 @@
-// place files you want to import through the `$lib` alias in this folder.
+import { redirect } from '@sveltejs/kit';
 
-import { redirect, type Cookies } from "@sveltejs/kit";
-
-export function checkConnection(cookies: Cookies) {
-    if (!cookies.get('sessionId')) {
-        redirect(301, '/login')
-    }
+/** Bloque l'accès si l'utilisateur n'est pas authentifié (session valide). */
+export function checkConnection(locals: App.Locals) {
+	if (!locals.user) {
+		redirect(302, '/login');
+	}
+	return locals.user;
 }

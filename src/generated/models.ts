@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/Session'
 export type * from './models/Domaine'
 export type * from './models/Vignoble'
 export type * from './models/Appelation'

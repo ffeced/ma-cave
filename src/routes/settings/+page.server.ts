@@ -1,10 +1,10 @@
-import type { PageServerLoad } from "./$types";
-import { checkConnection } from "$lib/guard";
+import type { PageServerLoad } from './$types';
+import { checkConnection } from '$lib/guard';
 
-export const load: PageServerLoad = async ({ cookies }) => {
-    checkConnection(cookies);
+export const load: PageServerLoad = async ({ locals }) => {
+	const user = checkConnection(locals);
 
-    return {
-        connectedUser: cookies.get('sessionId'),
-    };
-} 
+	return {
+		connectedUser: user.email
+	};
+};
