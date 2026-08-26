@@ -2,7 +2,8 @@
 	import Card from '$lib/components/Card.svelte';
 	import { Couleur } from '$lib/model/couleur';
 
-	import type { Bouteille, Vin } from '@prisma/client';
+	import type { Bouteille } from '../../generated/client';
+	import type { VinWithRelations as Vin } from '$lib/model/vin';
 
 	let data = $props();
 	let searchQuery = $state('');

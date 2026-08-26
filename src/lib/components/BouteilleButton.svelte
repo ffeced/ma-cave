@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { Bouteille, Vin } from '@prisma/client';
+	import type { Bouteille } from '../../generated/client';
+	import type { VinWithRelations as Vin } from '$lib/model/vin';
 
 	export let vin: Vin;
 	export let bouteille: Bouteille;
