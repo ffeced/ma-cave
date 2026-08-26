@@ -12,17 +12,20 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const vignobles$ = db.vignoble.findMany();
 	const domaines$ = db.domaine.findMany({ where: { userId } });
 	const appelations$ = db.appelation.findMany();
+	const caracteristiques$ = db.caracteristique.findMany({ orderBy: { nom: 'asc' } });
 
-	const [vignobles, domaines, appelations] = await Promise.all([
+	const [vignobles, domaines, appelations, caracteristiques] = await Promise.all([
 		vignobles$,
 		domaines$,
-		appelations$
+		appelations$,
+		caracteristiques$
 	]);
 
 	return {
 		vignobles,
 		domaines,
-		appelations
+		appelations,
+		caracteristiques
 	};
 };
 
@@ -30,7 +33,13 @@ export const actions = {
 	create: async ({ request, locals }) => {
 		const user = checkConnection(locals);
 
-		const vin = await db.vin.create({ data: await getFormData(request, user.id) });
+		const { vinData, caracteristiqueIds } = await getFormData(request, user.id);
+		const vin = await db.vin.create({
+			data: {
+				...vinData,
+				caracteristiques: { connect: caracteristiqueIds.map((id) => ({ id })) }
+			}
+		});
 
 		redirect(302, '/ma-cave/vin/' + vin.id);
 	}

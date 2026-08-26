@@ -269,6 +269,7 @@ export type VinWhereInput = {
   vignoble?: Prisma.XOR<Prisma.VignobleNullableScalarRelationFilter, Prisma.VignobleWhereInput> | null
   appelation?: Prisma.XOR<Prisma.AppelationNullableScalarRelationFilter, Prisma.AppelationWhereInput> | null
   bouteilles?: Prisma.BouteilleListRelationFilter
+  caracteristiques?: Prisma.CaracteristiqueListRelationFilter
 }
 
 export type VinOrderByWithRelationInput = {
@@ -286,6 +287,7 @@ export type VinOrderByWithRelationInput = {
   vignoble?: Prisma.VignobleOrderByWithRelationInput
   appelation?: Prisma.AppelationOrderByWithRelationInput
   bouteilles?: Prisma.BouteilleOrderByRelationAggregateInput
+  caracteristiques?: Prisma.CaracteristiqueOrderByRelationAggregateInput
 }
 
 export type VinWhereUniqueInput = Prisma.AtLeast<{
@@ -306,6 +308,7 @@ export type VinWhereUniqueInput = Prisma.AtLeast<{
   vignoble?: Prisma.XOR<Prisma.VignobleNullableScalarRelationFilter, Prisma.VignobleWhereInput> | null
   appelation?: Prisma.XOR<Prisma.AppelationNullableScalarRelationFilter, Prisma.AppelationWhereInput> | null
   bouteilles?: Prisma.BouteilleListRelationFilter
+  caracteristiques?: Prisma.CaracteristiqueListRelationFilter
 }, "id">
 
 export type VinOrderByWithAggregationInput = {
@@ -350,6 +353,7 @@ export type VinCreateInput = {
   vignoble?: Prisma.VignobleCreateNestedOneWithoutVinInput
   appelation?: Prisma.AppelationCreateNestedOneWithoutVinInput
   bouteilles?: Prisma.BouteilleCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueCreateNestedManyWithoutVinsInput
 }
 
 export type VinUncheckedCreateInput = {
@@ -363,6 +367,7 @@ export type VinUncheckedCreateInput = {
   imgUrl?: string | null
   commentaire?: string | null
   bouteilles?: Prisma.BouteilleUncheckedCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedCreateNestedManyWithoutVinsInput
 }
 
 export type VinUpdateInput = {
@@ -375,6 +380,7 @@ export type VinUpdateInput = {
   vignoble?: Prisma.VignobleUpdateOneWithoutVinNestedInput
   appelation?: Prisma.AppelationUpdateOneWithoutVinNestedInput
   bouteilles?: Prisma.BouteilleUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateInput = {
@@ -388,6 +394,7 @@ export type VinUncheckedUpdateInput = {
   imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bouteilles?: Prisma.BouteilleUncheckedUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedUpdateManyWithoutVinsNestedInput
 }
 
 export type VinCreateManyInput = {
@@ -682,6 +689,44 @@ export type VinUpdateOneRequiredWithoutBouteillesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VinUpdateToOneWithWhereWithoutBouteillesInput, Prisma.VinUpdateWithoutBouteillesInput>, Prisma.VinUncheckedUpdateWithoutBouteillesInput>
 }
 
+export type VinCreateNestedManyWithoutCaracteristiquesInput = {
+  create?: Prisma.XOR<Prisma.VinCreateWithoutCaracteristiquesInput, Prisma.VinUncheckedCreateWithoutCaracteristiquesInput> | Prisma.VinCreateWithoutCaracteristiquesInput[] | Prisma.VinUncheckedCreateWithoutCaracteristiquesInput[]
+  connectOrCreate?: Prisma.VinCreateOrConnectWithoutCaracteristiquesInput | Prisma.VinCreateOrConnectWithoutCaracteristiquesInput[]
+  connect?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+}
+
+export type VinUncheckedCreateNestedManyWithoutCaracteristiquesInput = {
+  create?: Prisma.XOR<Prisma.VinCreateWithoutCaracteristiquesInput, Prisma.VinUncheckedCreateWithoutCaracteristiquesInput> | Prisma.VinCreateWithoutCaracteristiquesInput[] | Prisma.VinUncheckedCreateWithoutCaracteristiquesInput[]
+  connectOrCreate?: Prisma.VinCreateOrConnectWithoutCaracteristiquesInput | Prisma.VinCreateOrConnectWithoutCaracteristiquesInput[]
+  connect?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+}
+
+export type VinUpdateManyWithoutCaracteristiquesNestedInput = {
+  create?: Prisma.XOR<Prisma.VinCreateWithoutCaracteristiquesInput, Prisma.VinUncheckedCreateWithoutCaracteristiquesInput> | Prisma.VinCreateWithoutCaracteristiquesInput[] | Prisma.VinUncheckedCreateWithoutCaracteristiquesInput[]
+  connectOrCreate?: Prisma.VinCreateOrConnectWithoutCaracteristiquesInput | Prisma.VinCreateOrConnectWithoutCaracteristiquesInput[]
+  upsert?: Prisma.VinUpsertWithWhereUniqueWithoutCaracteristiquesInput | Prisma.VinUpsertWithWhereUniqueWithoutCaracteristiquesInput[]
+  set?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  disconnect?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  delete?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  connect?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  update?: Prisma.VinUpdateWithWhereUniqueWithoutCaracteristiquesInput | Prisma.VinUpdateWithWhereUniqueWithoutCaracteristiquesInput[]
+  updateMany?: Prisma.VinUpdateManyWithWhereWithoutCaracteristiquesInput | Prisma.VinUpdateManyWithWhereWithoutCaracteristiquesInput[]
+  deleteMany?: Prisma.VinScalarWhereInput | Prisma.VinScalarWhereInput[]
+}
+
+export type VinUncheckedUpdateManyWithoutCaracteristiquesNestedInput = {
+  create?: Prisma.XOR<Prisma.VinCreateWithoutCaracteristiquesInput, Prisma.VinUncheckedCreateWithoutCaracteristiquesInput> | Prisma.VinCreateWithoutCaracteristiquesInput[] | Prisma.VinUncheckedCreateWithoutCaracteristiquesInput[]
+  connectOrCreate?: Prisma.VinCreateOrConnectWithoutCaracteristiquesInput | Prisma.VinCreateOrConnectWithoutCaracteristiquesInput[]
+  upsert?: Prisma.VinUpsertWithWhereUniqueWithoutCaracteristiquesInput | Prisma.VinUpsertWithWhereUniqueWithoutCaracteristiquesInput[]
+  set?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  disconnect?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  delete?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  connect?: Prisma.VinWhereUniqueInput | Prisma.VinWhereUniqueInput[]
+  update?: Prisma.VinUpdateWithWhereUniqueWithoutCaracteristiquesInput | Prisma.VinUpdateWithWhereUniqueWithoutCaracteristiquesInput[]
+  updateMany?: Prisma.VinUpdateManyWithWhereWithoutCaracteristiquesInput | Prisma.VinUpdateManyWithWhereWithoutCaracteristiquesInput[]
+  deleteMany?: Prisma.VinScalarWhereInput | Prisma.VinScalarWhereInput[]
+}
+
 export type VinCreateWithoutUserInput = {
   couleur: string
   cuvee: string
@@ -691,6 +736,7 @@ export type VinCreateWithoutUserInput = {
   vignoble?: Prisma.VignobleCreateNestedOneWithoutVinInput
   appelation?: Prisma.AppelationCreateNestedOneWithoutVinInput
   bouteilles?: Prisma.BouteilleCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueCreateNestedManyWithoutVinsInput
 }
 
 export type VinUncheckedCreateWithoutUserInput = {
@@ -703,6 +749,7 @@ export type VinUncheckedCreateWithoutUserInput = {
   imgUrl?: string | null
   commentaire?: string | null
   bouteilles?: Prisma.BouteilleUncheckedCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedCreateNestedManyWithoutVinsInput
 }
 
 export type VinCreateOrConnectWithoutUserInput = {
@@ -755,6 +802,7 @@ export type VinCreateWithoutDomaineInput = {
   vignoble?: Prisma.VignobleCreateNestedOneWithoutVinInput
   appelation?: Prisma.AppelationCreateNestedOneWithoutVinInput
   bouteilles?: Prisma.BouteilleCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueCreateNestedManyWithoutVinsInput
 }
 
 export type VinUncheckedCreateWithoutDomaineInput = {
@@ -767,6 +815,7 @@ export type VinUncheckedCreateWithoutDomaineInput = {
   imgUrl?: string | null
   commentaire?: string | null
   bouteilles?: Prisma.BouteilleUncheckedCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedCreateNestedManyWithoutVinsInput
 }
 
 export type VinCreateOrConnectWithoutDomaineInput = {
@@ -804,6 +853,7 @@ export type VinCreateWithoutVignobleInput = {
   domaine: Prisma.DomaineCreateNestedOneWithoutVinInput
   appelation?: Prisma.AppelationCreateNestedOneWithoutVinInput
   bouteilles?: Prisma.BouteilleCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueCreateNestedManyWithoutVinsInput
 }
 
 export type VinUncheckedCreateWithoutVignobleInput = {
@@ -816,6 +866,7 @@ export type VinUncheckedCreateWithoutVignobleInput = {
   imgUrl?: string | null
   commentaire?: string | null
   bouteilles?: Prisma.BouteilleUncheckedCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedCreateNestedManyWithoutVinsInput
 }
 
 export type VinCreateOrConnectWithoutVignobleInput = {
@@ -853,6 +904,7 @@ export type VinCreateWithoutAppelationInput = {
   domaine: Prisma.DomaineCreateNestedOneWithoutVinInput
   vignoble?: Prisma.VignobleCreateNestedOneWithoutVinInput
   bouteilles?: Prisma.BouteilleCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueCreateNestedManyWithoutVinsInput
 }
 
 export type VinUncheckedCreateWithoutAppelationInput = {
@@ -865,6 +917,7 @@ export type VinUncheckedCreateWithoutAppelationInput = {
   imgUrl?: string | null
   commentaire?: string | null
   bouteilles?: Prisma.BouteilleUncheckedCreateNestedManyWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedCreateNestedManyWithoutVinsInput
 }
 
 export type VinCreateOrConnectWithoutAppelationInput = {
@@ -902,6 +955,7 @@ export type VinCreateWithoutBouteillesInput = {
   domaine: Prisma.DomaineCreateNestedOneWithoutVinInput
   vignoble?: Prisma.VignobleCreateNestedOneWithoutVinInput
   appelation?: Prisma.AppelationCreateNestedOneWithoutVinInput
+  caracteristiques?: Prisma.CaracteristiqueCreateNestedManyWithoutVinsInput
 }
 
 export type VinUncheckedCreateWithoutBouteillesInput = {
@@ -914,6 +968,7 @@ export type VinUncheckedCreateWithoutBouteillesInput = {
   cuvee: string
   imgUrl?: string | null
   commentaire?: string | null
+  caracteristiques?: Prisma.CaracteristiqueUncheckedCreateNestedManyWithoutVinsInput
 }
 
 export type VinCreateOrConnectWithoutBouteillesInput = {
@@ -941,6 +996,7 @@ export type VinUpdateWithoutBouteillesInput = {
   domaine?: Prisma.DomaineUpdateOneRequiredWithoutVinNestedInput
   vignoble?: Prisma.VignobleUpdateOneWithoutVinNestedInput
   appelation?: Prisma.AppelationUpdateOneWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateWithoutBouteillesInput = {
@@ -953,6 +1009,53 @@ export type VinUncheckedUpdateWithoutBouteillesInput = {
   cuvee?: Prisma.StringFieldUpdateOperationsInput | string
   imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caracteristiques?: Prisma.CaracteristiqueUncheckedUpdateManyWithoutVinsNestedInput
+}
+
+export type VinCreateWithoutCaracteristiquesInput = {
+  couleur: string
+  cuvee: string
+  imgUrl?: string | null
+  commentaire?: string | null
+  user: Prisma.UserCreateNestedOneWithoutVinInput
+  domaine: Prisma.DomaineCreateNestedOneWithoutVinInput
+  vignoble?: Prisma.VignobleCreateNestedOneWithoutVinInput
+  appelation?: Prisma.AppelationCreateNestedOneWithoutVinInput
+  bouteilles?: Prisma.BouteilleCreateNestedManyWithoutVinInput
+}
+
+export type VinUncheckedCreateWithoutCaracteristiquesInput = {
+  id?: number
+  couleur: string
+  userId: number
+  domaineId: number
+  vignobleId?: number | null
+  appelationId?: number | null
+  cuvee: string
+  imgUrl?: string | null
+  commentaire?: string | null
+  bouteilles?: Prisma.BouteilleUncheckedCreateNestedManyWithoutVinInput
+}
+
+export type VinCreateOrConnectWithoutCaracteristiquesInput = {
+  where: Prisma.VinWhereUniqueInput
+  create: Prisma.XOR<Prisma.VinCreateWithoutCaracteristiquesInput, Prisma.VinUncheckedCreateWithoutCaracteristiquesInput>
+}
+
+export type VinUpsertWithWhereUniqueWithoutCaracteristiquesInput = {
+  where: Prisma.VinWhereUniqueInput
+  update: Prisma.XOR<Prisma.VinUpdateWithoutCaracteristiquesInput, Prisma.VinUncheckedUpdateWithoutCaracteristiquesInput>
+  create: Prisma.XOR<Prisma.VinCreateWithoutCaracteristiquesInput, Prisma.VinUncheckedCreateWithoutCaracteristiquesInput>
+}
+
+export type VinUpdateWithWhereUniqueWithoutCaracteristiquesInput = {
+  where: Prisma.VinWhereUniqueInput
+  data: Prisma.XOR<Prisma.VinUpdateWithoutCaracteristiquesInput, Prisma.VinUncheckedUpdateWithoutCaracteristiquesInput>
+}
+
+export type VinUpdateManyWithWhereWithoutCaracteristiquesInput = {
+  where: Prisma.VinScalarWhereInput
+  data: Prisma.XOR<Prisma.VinUpdateManyMutationInput, Prisma.VinUncheckedUpdateManyWithoutCaracteristiquesInput>
 }
 
 export type VinCreateManyUserInput = {
@@ -975,6 +1078,7 @@ export type VinUpdateWithoutUserInput = {
   vignoble?: Prisma.VignobleUpdateOneWithoutVinNestedInput
   appelation?: Prisma.AppelationUpdateOneWithoutVinNestedInput
   bouteilles?: Prisma.BouteilleUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateWithoutUserInput = {
@@ -987,6 +1091,7 @@ export type VinUncheckedUpdateWithoutUserInput = {
   imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bouteilles?: Prisma.BouteilleUncheckedUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateManyWithoutUserInput = {
@@ -1020,6 +1125,7 @@ export type VinUpdateWithoutDomaineInput = {
   vignoble?: Prisma.VignobleUpdateOneWithoutVinNestedInput
   appelation?: Prisma.AppelationUpdateOneWithoutVinNestedInput
   bouteilles?: Prisma.BouteilleUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateWithoutDomaineInput = {
@@ -1032,6 +1138,7 @@ export type VinUncheckedUpdateWithoutDomaineInput = {
   imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bouteilles?: Prisma.BouteilleUncheckedUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateManyWithoutDomaineInput = {
@@ -1065,6 +1172,7 @@ export type VinUpdateWithoutVignobleInput = {
   domaine?: Prisma.DomaineUpdateOneRequiredWithoutVinNestedInput
   appelation?: Prisma.AppelationUpdateOneWithoutVinNestedInput
   bouteilles?: Prisma.BouteilleUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateWithoutVignobleInput = {
@@ -1077,6 +1185,7 @@ export type VinUncheckedUpdateWithoutVignobleInput = {
   imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bouteilles?: Prisma.BouteilleUncheckedUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateManyWithoutVignobleInput = {
@@ -1110,6 +1219,7 @@ export type VinUpdateWithoutAppelationInput = {
   domaine?: Prisma.DomaineUpdateOneRequiredWithoutVinNestedInput
   vignoble?: Prisma.VignobleUpdateOneWithoutVinNestedInput
   bouteilles?: Prisma.BouteilleUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateWithoutAppelationInput = {
@@ -1122,6 +1232,7 @@ export type VinUncheckedUpdateWithoutAppelationInput = {
   imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bouteilles?: Prisma.BouteilleUncheckedUpdateManyWithoutVinNestedInput
+  caracteristiques?: Prisma.CaracteristiqueUncheckedUpdateManyWithoutVinsNestedInput
 }
 
 export type VinUncheckedUpdateManyWithoutAppelationInput = {
@@ -1135,6 +1246,43 @@ export type VinUncheckedUpdateManyWithoutAppelationInput = {
   commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+export type VinUpdateWithoutCaracteristiquesInput = {
+  couleur?: Prisma.StringFieldUpdateOperationsInput | string
+  cuvee?: Prisma.StringFieldUpdateOperationsInput | string
+  imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutVinNestedInput
+  domaine?: Prisma.DomaineUpdateOneRequiredWithoutVinNestedInput
+  vignoble?: Prisma.VignobleUpdateOneWithoutVinNestedInput
+  appelation?: Prisma.AppelationUpdateOneWithoutVinNestedInput
+  bouteilles?: Prisma.BouteilleUpdateManyWithoutVinNestedInput
+}
+
+export type VinUncheckedUpdateWithoutCaracteristiquesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  couleur?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  domaineId?: Prisma.IntFieldUpdateOperationsInput | number
+  vignobleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  appelationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cuvee?: Prisma.StringFieldUpdateOperationsInput | string
+  imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bouteilles?: Prisma.BouteilleUncheckedUpdateManyWithoutVinNestedInput
+}
+
+export type VinUncheckedUpdateManyWithoutCaracteristiquesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  couleur?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  domaineId?: Prisma.IntFieldUpdateOperationsInput | number
+  vignobleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  appelationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cuvee?: Prisma.StringFieldUpdateOperationsInput | string
+  imgUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentaire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 
 /**
  * Count Type VinCountOutputType
@@ -1142,10 +1290,12 @@ export type VinUncheckedUpdateManyWithoutAppelationInput = {
 
 export type VinCountOutputType = {
   bouteilles: number
+  caracteristiques: number
 }
 
 export type VinCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bouteilles?: boolean | VinCountOutputTypeCountBouteillesArgs
+  caracteristiques?: boolean | VinCountOutputTypeCountCaracteristiquesArgs
 }
 
 /**
@@ -1165,6 +1315,13 @@ export type VinCountOutputTypeCountBouteillesArgs<ExtArgs extends runtime.Types.
   where?: Prisma.BouteilleWhereInput
 }
 
+/**
+ * VinCountOutputType without action
+ */
+export type VinCountOutputTypeCountCaracteristiquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CaracteristiqueWhereInput
+}
+
 
 export type VinSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1181,6 +1338,7 @@ export type VinSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   vignoble?: boolean | Prisma.Vin$vignobleArgs<ExtArgs>
   appelation?: boolean | Prisma.Vin$appelationArgs<ExtArgs>
   bouteilles?: boolean | Prisma.Vin$bouteillesArgs<ExtArgs>
+  caracteristiques?: boolean | Prisma.Vin$caracteristiquesArgs<ExtArgs>
   _count?: boolean | Prisma.VinCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["vin"]>
 
@@ -1235,6 +1393,7 @@ export type VinInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   vignoble?: boolean | Prisma.Vin$vignobleArgs<ExtArgs>
   appelation?: boolean | Prisma.Vin$appelationArgs<ExtArgs>
   bouteilles?: boolean | Prisma.Vin$bouteillesArgs<ExtArgs>
+  caracteristiques?: boolean | Prisma.Vin$caracteristiquesArgs<ExtArgs>
   _count?: boolean | Prisma.VinCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VinIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1258,6 +1417,7 @@ export type $VinPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     vignoble: Prisma.$VignoblePayload<ExtArgs> | null
     appelation: Prisma.$AppelationPayload<ExtArgs> | null
     bouteilles: Prisma.$BouteillePayload<ExtArgs>[]
+    caracteristiques: Prisma.$CaracteristiquePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1668,6 +1828,7 @@ export interface Prisma__VinClient<T, Null = never, ExtArgs extends runtime.Type
   vignoble<T extends Prisma.Vin$vignobleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vin$vignobleArgs<ExtArgs>>): Prisma.Prisma__VignobleClient<runtime.Types.Result.GetResult<Prisma.$VignoblePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   appelation<T extends Prisma.Vin$appelationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vin$appelationArgs<ExtArgs>>): Prisma.Prisma__AppelationClient<runtime.Types.Result.GetResult<Prisma.$AppelationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bouteilles<T extends Prisma.Vin$bouteillesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vin$bouteillesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BouteillePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  caracteristiques<T extends Prisma.Vin$caracteristiquesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vin$caracteristiquesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CaracteristiquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2166,6 +2327,30 @@ export type Vin$bouteillesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.BouteilleScalarFieldEnum | Prisma.BouteilleScalarFieldEnum[]
+}
+
+/**
+ * Vin.caracteristiques
+ */
+export type Vin$caracteristiquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Caracteristique
+   */
+  select?: Prisma.CaracteristiqueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Caracteristique
+   */
+  omit?: Prisma.CaracteristiqueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CaracteristiqueInclude<ExtArgs> | null
+  where?: Prisma.CaracteristiqueWhereInput
+  orderBy?: Prisma.CaracteristiqueOrderByWithRelationInput | Prisma.CaracteristiqueOrderByWithRelationInput[]
+  cursor?: Prisma.CaracteristiqueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CaracteristiqueScalarFieldEnum | Prisma.CaracteristiqueScalarFieldEnum[]
 }
 
 /**

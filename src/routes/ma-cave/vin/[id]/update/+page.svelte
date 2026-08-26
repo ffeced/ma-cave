@@ -12,6 +12,7 @@
 			vignobles={data.vignobles}
 			domaines={data.domaines}
 			appelations={data.appelations}
+			caracteristiques={data.caracteristiques}
 		/>
 		<div>
 			<button type="submit" class="btn btn-primary m-4">Modifier</button>

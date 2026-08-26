@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { Couleur } from '$lib/model/couleur';
+	import CaracteristiquesSelector from './CaracteristiquesSelector.svelte';
 
-	let { vin, vignobles, domaines, appelations } = $props();
+	let { vin, vignobles, domaines, appelations, caracteristiques } = $props();
 
 	// initialisation des champs depuis la prop vin (ou valeurs par défaut)
 	let couleur = $state(vin?.couleur ?? '');
@@ -97,3 +98,5 @@
 		bind:value={commentaire}
 	></textarea>
 </div>
+
+<CaracteristiquesSelector {caracteristiques} selected={vin?.caracteristiques ?? []} />

@@ -16,7 +16,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 					domaine: { select: { nom: true } },
 					vignoble: { select: { nom: true } },
 					appelation: { select: { nom: true } },
-					bouteilles: true
+					bouteilles: true,
+					caracteristiques: true
 				}
 			})
 			.catch(() => {

@@ -52,3 +52,8 @@ export type Vin = Prisma.VinModel
  * 
  */
 export type Bouteille = Prisma.BouteilleModel
+/**
+ * Model Caracteristique
+ * 
+ */
+export type Caracteristique = Prisma.CaracteristiqueModel

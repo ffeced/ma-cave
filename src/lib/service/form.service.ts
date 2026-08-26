@@ -1,10 +1,12 @@
 import { put } from '@vercel/blob';
 import type { Prisma } from '../../generated/client';
 
-export async function getFormData(
-	request: Request,
-	userId: number
-): Promise<Prisma.VinCreateInput> {
+export interface VinFormResult {
+	vinData: Prisma.VinCreateInput;
+	caracteristiqueIds: number[];
+}
+
+export async function getFormData(request: Request, userId: number): Promise<VinFormResult> {
 	const data = await request.formData();
 	const couleur = data.get('couleur') as string;
 	const domaine = data.get('domaine') as string;
@@ -14,6 +16,10 @@ export async function getFormData(
 	const appelation = data.get('appelation') as string;
 	const commentaire = data.get('commentaire') as string;
 	const avatar = data.get('avatar') as File | null;
+	const caracteristiqueIds = data
+		.getAll('caracteristiques')
+		.map((value) => Number(value))
+		.filter((id) => !Number.isNaN(id));
 
 	let avatarUrl = undefined;
 	if (avatar && avatar instanceof File && avatar.size > 0) {
@@ -25,7 +31,7 @@ export async function getFormData(
 		avatarUrl = remoteFile.url;
 	}
 
-	return {
+	const vinData: Prisma.VinCreateInput = {
 		couleur: couleur,
 		cuvee: cuvee,
 		appelation: !appelation
@@ -65,4 +71,6 @@ export async function getFormData(
 			};
 		})()
 	};
+
+	return { vinData, caracteristiqueIds };
 }

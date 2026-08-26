@@ -403,7 +403,8 @@ export const ModelName = {
   Vignoble: 'Vignoble',
   Appelation: 'Appelation',
   Vin: 'Vin',
-  Bouteille: 'Bouteille'
+  Bouteille: 'Bouteille',
+  Caracteristique: 'Caracteristique'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "domaine" | "vignoble" | "appelation" | "vin" | "bouteille"
+    modelProps: "user" | "session" | "domaine" | "vignoble" | "appelation" | "vin" | "bouteille" | "caracteristique"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -941,6 +942,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Caracteristique: {
+      payload: Prisma.$CaracteristiquePayload<ExtArgs>
+      fields: Prisma.CaracteristiqueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CaracteristiqueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CaracteristiqueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>
+        }
+        findFirst: {
+          args: Prisma.CaracteristiqueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CaracteristiqueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>
+        }
+        findMany: {
+          args: Prisma.CaracteristiqueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>[]
+        }
+        create: {
+          args: Prisma.CaracteristiqueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>
+        }
+        createMany: {
+          args: Prisma.CaracteristiqueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CaracteristiqueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>[]
+        }
+        delete: {
+          args: Prisma.CaracteristiqueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>
+        }
+        update: {
+          args: Prisma.CaracteristiqueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>
+        }
+        deleteMany: {
+          args: Prisma.CaracteristiqueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CaracteristiqueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CaracteristiqueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>[]
+        }
+        upsert: {
+          args: Prisma.CaracteristiqueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaracteristiquePayload>
+        }
+        aggregate: {
+          args: Prisma.CaracteristiqueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCaracteristique>
+        }
+        groupBy: {
+          args: Prisma.CaracteristiqueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CaracteristiqueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CaracteristiqueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CaracteristiqueCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1050,6 +1125,14 @@ export const BouteilleScalarFieldEnum = {
 } as const
 
 export type BouteilleScalarFieldEnum = (typeof BouteilleScalarFieldEnum)[keyof typeof BouteilleScalarFieldEnum]
+
+
+export const CaracteristiqueScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom'
+} as const
+
+export type CaracteristiqueScalarFieldEnum = (typeof CaracteristiqueScalarFieldEnum)[keyof typeof CaracteristiqueScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1295,6 +1378,7 @@ export type GlobalOmitConfig = {
   appelation?: Prisma.AppelationOmit
   vin?: Prisma.VinOmit
   bouteille?: Prisma.BouteilleOmit
+  caracteristique?: Prisma.CaracteristiqueOmit
 }
 
 /* Types for Logging */

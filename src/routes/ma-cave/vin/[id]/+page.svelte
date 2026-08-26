@@ -32,6 +32,13 @@
 					{vin.commentaire}
 				</div>
 			{/if}
+			{#if vin.caracteristiques?.length}
+				<div class="flex flex-wrap gap-2 mt-2">
+					{#each vin.caracteristiques as caracteristique}
+						<span class="badge badge-primary">{caracteristique.nom}</span>
+					{/each}
+				</div>
+			{/if}
 			<div class="card-actions justify-end mt-4">
 				<a href="/ma-cave/vin/{vin.id}/bouteille/new" class="btn btn-primary"
 					>Ajouter une bouteille</a

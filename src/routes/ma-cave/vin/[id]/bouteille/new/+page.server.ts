@@ -34,6 +34,8 @@ export const actions = {
 		const data = await request.formData();
 		const millesime = Number(data.get('millesime'));
 		const quantite = Number(data.get('quantite'));
+		const volume = data.get('volume') as string;
+		const commentaire = data.get('commentaire') as string;
 
 		const count = await db.bouteille.count({ where: { vinId: +params.id, millesime } });
 		if (count > 0) {
@@ -42,7 +44,9 @@ export const actions = {
 				values: { millesime, quantite }
 			});
 		}
-		const vin = await db.bouteille.create({ data: { millesime, quantite, vinId: +params.id } });
+		const vin = await db.bouteille.create({
+			data: { millesime, quantite, volume, commentaire, vinId: +params.id }
+		});
 
 		redirect(302, '/ma-cave/vin/' + params.id);
 	}

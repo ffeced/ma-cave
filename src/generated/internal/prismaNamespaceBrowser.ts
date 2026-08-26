@@ -57,7 +57,8 @@ export const ModelName = {
   Vignoble: 'Vignoble',
   Appelation: 'Appelation',
   Vin: 'Vin',
-  Bouteille: 'Bouteille'
+  Bouteille: 'Bouteille',
+  Caracteristique: 'Caracteristique'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -146,6 +147,14 @@ export const BouteilleScalarFieldEnum = {
 } as const
 
 export type BouteilleScalarFieldEnum = (typeof BouteilleScalarFieldEnum)[keyof typeof BouteilleScalarFieldEnum]
+
+
+export const CaracteristiqueScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom'
+} as const
+
+export type CaracteristiqueScalarFieldEnum = (typeof CaracteristiqueScalarFieldEnum)[keyof typeof CaracteristiqueScalarFieldEnum]
 
 
 export const SortOrder = {
