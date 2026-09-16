@@ -4,8 +4,14 @@
 	import '@fortawesome/fontawesome-free/css/all.min.css';
 	import { showWaiting, hideWaiting } from '$lib/stores/waiting';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import { applyStoredTheme } from '$lib/stores/theme';
+	import { onMount } from 'svelte';
 
 	let { children } = $props();
+
+	onMount(() => {
+		applyStoredTheme();
+	});
 
 	beforeNavigate(() => {
 		showWaiting();
