@@ -1,5 +1,9 @@
 import { put } from '@vercel/blob';
+import sharp from 'sharp';
 import type { Prisma } from '../../generated/client';
+
+const AVATAR_MAX_DIMENSION = 1024;
+const AVATAR_WEBP_QUALITY = 80;
 
 export interface VinFormResult {
 	vinData: Prisma.VinCreateInput;
@@ -23,10 +27,21 @@ export async function getFormData(request: Request, userId: number): Promise<Vin
 
 	let avatarUrl = undefined;
 	if (avatar && avatar instanceof File && avatar.size > 0) {
-		const buffer = await avatar.arrayBuffer();
-		const remoteFile = await put(`avatars/${avatar.name}`, buffer, {
+		const buffer = Buffer.from(await avatar.arrayBuffer());
+		const compressedBuffer = await sharp(buffer)
+			.resize({
+				width: AVATAR_MAX_DIMENSION,
+				height: AVATAR_MAX_DIMENSION,
+				fit: 'inside',
+				withoutEnlargement: true
+			})
+			.webp({ quality: AVATAR_WEBP_QUALITY })
+			.toBuffer();
+		const fileName = avatar.name.replace(/\.[^./]+$/, '') + '.webp';
+		const remoteFile = await put(`avatars/${fileName}`, compressedBuffer, {
 			access: 'public',
-			addRandomSuffix: true
+			addRandomSuffix: true,
+			contentType: 'image/webp'
 		});
 		avatarUrl = remoteFile.url;
 	}

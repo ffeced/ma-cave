@@ -45,6 +45,7 @@
 		"@sveltejs/adapter-vercel": "^6.3.4",
 		"@vercel/blob": "^2.8.0",
 		"argon2": "^0.45.1",
+		"sharp": "^0.34.4",
 		"svelte-eslint-parser": "^1.8.1",
 		"vercel": "^59.19.0"
 	},
