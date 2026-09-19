@@ -663,10 +663,6 @@ export type VinUncheckedUpdateManyWithoutAppelationNestedInput = {
   deleteMany?: Prisma.VinScalarWhereInput | Prisma.VinScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number

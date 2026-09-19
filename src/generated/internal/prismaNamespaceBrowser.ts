@@ -100,6 +100,10 @@ export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeo
 export const DomaineScalarFieldEnum = {
   id: 'id',
   nom: 'nom',
+  adresse: 'adresse',
+  telephone: 'telephone',
+  siteInternet: 'siteInternet',
+  logoUrl: 'logoUrl',
   userId: 'userId'
 } as const
 

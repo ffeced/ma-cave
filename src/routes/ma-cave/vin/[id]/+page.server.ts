@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 					userId: user.id
 				},
 				include: {
-					domaine: { select: { nom: true } },
+					domaine: { select: { id: true, nom: true } },
 					vignoble: { select: { nom: true } },
 					appelation: { select: { nom: true } },
 					bouteilles: true,

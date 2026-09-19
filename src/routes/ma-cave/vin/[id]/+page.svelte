@@ -19,7 +19,8 @@
 		</figure>
 		<div class="card-body">
 			<h2 class="card-title text-2xl">
-				{vin?.domaine?.nom} <span class="font-normal">{vin?.cuvee}</span>
+				<a href="/ma-cave/domaine/{vin?.domaine?.id}" class="link link-hover">{vin?.domaine?.nom}</a>
+				<span class="font-normal">{vin?.cuvee}</span>
 			</h2>
 			<p class="text-lg text-gray-600">{vin?.appelation?.nom}</p>
 			<div>

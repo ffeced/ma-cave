@@ -1,0 +1,20 @@
+import type { PageServerLoad } from './$types';
+import { checkConnection } from '$lib/guard';
+import { db } from '$lib/db.server';
+import { redirect } from '@sveltejs/kit';
+
+export const load: PageServerLoad = async ({ locals, params }) => {
+	const user = checkConnection(locals);
+	return {
+		domaine: await db.domaine
+			.findUniqueOrThrow({
+				where: {
+					id: +params.id,
+					userId: user.id
+				}
+			})
+			.catch(() => {
+				redirect(302, '/ma-cave');
+			})
+	};
+};
