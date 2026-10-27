@@ -5,12 +5,19 @@
 	let { vin, vignobles, domaines, appelations, caracteristiques } = $props();
 
 	// initialisation des champs depuis la prop vin (ou valeurs par défaut)
+	// svelte-ignore state_referenced_locally
 	let couleur = $state(vin?.couleur ?? '');
+	// svelte-ignore state_referenced_locally
 	let domaine = $state(vin?.domaine?.nom ?? vin?.domaine ?? '');
+	// svelte-ignore state_referenced_locally
 	let cuvee = $state(vin?.cuvee ?? '');
+	// svelte-ignore state_referenced_locally
 	let vignoble = $state(vin?.vignoble?.nom ?? vin?.vignoble ?? '');
+	// svelte-ignore state_referenced_locally
 	let appelation = $state(vin?.appelation?.nom ?? vin?.appelation ?? '');
+	// svelte-ignore state_referenced_locally
 	let commentaire = $state(vin?.commentaire ?? '');
+	// svelte-ignore state_referenced_locally
 	let existingImgUrl = $state(vin?.imgUrl ?? '');
 </script>
 

@@ -7,6 +7,7 @@
 	}: { caracteristiques: Caracteristique[]; selected?: Caracteristique[] } = $props();
 
 	// Ensemble réactif des ids sélectionnés, initialisé depuis `selected`.
+	// svelte-ignore state_referenced_locally
 	let selectedIds = $state(new Set(selected.map((c) => c.id)));
 
 	function toggle(id: number) {
