@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { checkConnection } from '$lib/guard';
-import { db } from '$lib/db.server';
+import { checkConnection } from '#lib/guard.js';
+import { db } from '#lib/db.server.js';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const user = checkConnection(locals);

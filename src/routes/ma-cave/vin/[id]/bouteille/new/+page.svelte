@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import BouteilleForm from '$lib/components/BouteilleForm.svelte';
+	import { page } from '$app/state';
+	import BouteilleForm from '#lib/components/BouteilleForm.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -34,8 +34,8 @@
 
 	<div class="flex flex-col items-center justify-center">
 		<form method="POST" enctype="multipart/form-data" action="?/create">
-			{#if $page.form?.error}
-				<div class="alert alert-error mb-4">{$page.form.error}</div>
+			{#if page.form?.error}
+				<div class="alert alert-error mb-4">{page.form.error}</div>
 			{/if}
 			<BouteilleForm {bouteille} />
 			<div>

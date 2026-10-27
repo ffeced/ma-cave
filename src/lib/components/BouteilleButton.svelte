@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Bouteille } from '../../generated/client';
-	import type { VinWithRelations as Vin } from '$lib/model/vin';
+	import type { VinWithRelations as Vin } from '#lib/model/vin.js';
 
 	export let vin: Vin;
 	export let bouteille: Bouteille;

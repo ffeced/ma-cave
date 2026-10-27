@@ -6,7 +6,7 @@ const { count, createMany, deleteMany } = vi.hoisted(() => ({
 	deleteMany: vi.fn()
 }));
 
-vi.mock('$lib/db.server', () => ({
+vi.mock('#lib/db.server.js', () => ({
 	db: { loginAttempt: { count, createMany, deleteMany } }
 }));
 

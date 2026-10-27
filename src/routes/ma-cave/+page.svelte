@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Card from '$lib/components/Card.svelte';
-	import { Couleur } from '$lib/model/couleur';
+	import Card from '#lib/components/Card.svelte';
+	import { Couleur } from '#lib/model/couleur.js';
 
 	import type { Bouteille } from '../../generated/client';
-	import type { VinWithRelations as Vin } from '$lib/model/vin';
+	import type { VinWithRelations as Vin } from '#lib/model/vin.js';
 
 	let data = $props();
 	let searchQuery = $state('');

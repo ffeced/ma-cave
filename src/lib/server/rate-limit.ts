@@ -1,4 +1,4 @@
-import { db } from '$lib/db.server';
+import { db } from '#lib/db.server.js';
 
 const WINDOW_MS = 1000 * 60 * 15; // fenêtre glissante de 15 minutes
 const MAX_FAILURES_PER_EMAIL = 5;

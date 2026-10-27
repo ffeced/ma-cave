@@ -5,7 +5,7 @@ const { invalidateSession, clearSessionCookie } = vi.hoisted(() => ({
 	clearSessionCookie: vi.fn()
 }));
 
-vi.mock('$lib/server/auth', () => ({
+vi.mock('#lib/server/auth.js', () => ({
 	SESSION_COOKIE_NAME: 'session_token',
 	invalidateSession,
 	clearSessionCookie

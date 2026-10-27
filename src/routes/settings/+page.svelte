@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { THEMES, theme, setTheme } from '$lib/stores/theme';
+	import { THEMES, theme, setTheme } from '#lib/stores/theme.js';
 
 	let params: { data: PageData } = $props();
 </script>

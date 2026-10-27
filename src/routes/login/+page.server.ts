@@ -1,8 +1,8 @@
-import { db } from '$lib/db.server.js';
+import { db } from '#lib/db.server.js';
 import { fail, redirect } from '@sveltejs/kit';
 import * as argon2 from 'argon2';
-import { createSession } from '$lib/server/auth';
-import { clearLoginFailures, isLoginBlocked, recordLoginFailure } from '$lib/server/rate-limit';
+import { createSession } from '#lib/server/auth.js';
+import { clearLoginFailures, isLoginBlocked, recordLoginFailure } from '#lib/server/rate-limit.js';
 
 // Hash factice utilisé quand l'email n'existe pas, pour que argon2.verify()
 // prenne un temps comparable et ne révèle pas si l'email est enregistré (anti timing/user-enum).

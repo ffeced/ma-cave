@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Couleur } from '$lib/model/couleur';
+	import { Couleur } from '#lib/model/couleur.js';
 	import CaracteristiquesSelector from './CaracteristiquesSelector.svelte';
 
 	let { vin, vignobles, domaines, appelations, caracteristiques } = $props();
