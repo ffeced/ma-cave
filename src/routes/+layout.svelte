@@ -44,7 +44,13 @@
 						class="menu menu-sm dropdown-content mt-3 z-1 p-2 shadow-sm bg-base-100 rounded-box w-52"
 					>
 						<li><a href="/settings" aria-label="Settings">Settings</a></li>
-						<li><a href="/logout" aria-label="Logout">Logout</a></li>
+						<li>
+							<form method="POST" action="/logout" data-sveltekit-reload class="p-0">
+								<button type="submit" class="w-full text-left px-3 py-1.5" aria-label="Logout">
+									Logout
+								</button>
+							</form>
+						</li>
 					</ul>
 				</div>
 			</div>
