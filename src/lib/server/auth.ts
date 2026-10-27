@@ -9,12 +9,17 @@ function generateSessionToken(): string {
 	return crypto.randomBytes(32).toString('hex');
 }
 
+/** Seul le hash du token est stocké en base : une fuite de la base ne donne pas de sessions utilisables. */
+export function hashSessionToken(token: string): string {
+	return crypto.createHash('sha256').update(token).digest('hex');
+}
+
 /** Crée une session en base et pose le cookie associé (httpOnly, secure, sameSite). */
 export async function createSession(userId: number, cookies: Cookies) {
 	const token = generateSessionToken();
 	const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
 
-	await db.session.create({ data: { token, userId, expiresAt } });
+	await db.session.create({ data: { token: hashSessionToken(token), userId, expiresAt } });
 
 	cookies.set(SESSION_COOKIE_NAME, token, {
 		path: '/',
@@ -31,15 +36,16 @@ export async function validateSessionToken(
 ): Promise<{ id: number; email: string } | null> {
 	if (!token) return null;
 
+	const hashed = hashSessionToken(token);
 	const session = await db.session.findUnique({
-		where: { token },
+		where: { token: hashed },
 		include: { user: { select: { id: true, email: true } } }
 	});
 
 	if (!session) return null;
 
 	if (session.expiresAt < new Date()) {
-		await db.session.delete({ where: { token } }).catch(() => {});
+		await db.session.delete({ where: { token: hashed } }).catch(() => {});
 		return null;
 	}
 
@@ -49,7 +55,7 @@ export async function validateSessionToken(
 /** Supprime la session en base (déconnexion / révocation). */
 export async function invalidateSession(token: string | undefined) {
 	if (!token) return;
-	await db.session.delete({ where: { token } }).catch(() => {});
+	await db.session.delete({ where: { token: hashSessionToken(token) } }).catch(() => {});
 }
 
 export function clearSessionCookie(cookies: Cookies) {

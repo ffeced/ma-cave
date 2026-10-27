@@ -1,10 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import * as argon2 from 'argon2';
 
-const { userFindUnique, createSession } = vi.hoisted(() => ({
-	userFindUnique: vi.fn(),
-	createSession: vi.fn()
-}));
+const { userFindUnique, createSession, isLoginBlocked, recordLoginFailure, clearLoginFailures } =
+	vi.hoisted(() => ({
+		userFindUnique: vi.fn(),
+		createSession: vi.fn(),
+		isLoginBlocked: vi.fn(),
+		recordLoginFailure: vi.fn(),
+		clearLoginFailures: vi.fn()
+	}));
 
 vi.mock('$lib/db.server.js', () => ({
 	db: { user: { findUnique: userFindUnique } }
@@ -12,6 +16,12 @@ vi.mock('$lib/db.server.js', () => ({
 
 vi.mock('$lib/server/auth', () => ({
 	createSession
+}));
+
+vi.mock('$lib/server/rate-limit', () => ({
+	isLoginBlocked,
+	recordLoginFailure,
+	clearLoginFailures
 }));
 
 import { actions } from './+page.server';
@@ -22,13 +32,15 @@ function makeRequestEvent(email: string, password: string) {
 	form.set('password', password);
 	return {
 		cookies: { set: vi.fn(), get: vi.fn(), delete: vi.fn() },
-		request: { formData: async () => form }
+		request: { formData: async () => form },
+		getClientAddress: () => '1.2.3.4'
 	};
 }
 
 describe('login action', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		isLoginBlocked.mockResolvedValue(false);
 	});
 
 	it('rejects missing credentials without querying the database', async () => {
@@ -85,5 +97,33 @@ describe('login action', () => {
 		});
 
 		expect(createSession).toHaveBeenCalledWith(1, event.cookies);
+	});
+
+	it('records a failure when credentials are wrong', async () => {
+		userFindUnique.mockResolvedValue(null);
+		await actions.login(makeRequestEvent('user@example.com', 'nope') as never);
+
+		expect(recordLoginFailure).toHaveBeenCalledWith('user@example.com', '1.2.3.4');
+	});
+
+	it('returns 429 without checking credentials when the rate limit is hit', async () => {
+		isLoginBlocked.mockResolvedValue(true);
+
+		const result = await actions.login(makeRequestEvent('user@example.com', 'x') as never);
+
+		expect(result).toMatchObject({ status: 429 });
+		expect(userFindUnique).not.toHaveBeenCalled();
+		expect(createSession).not.toHaveBeenCalled();
+	});
+
+	it('clears the failure counter after a successful login', async () => {
+		const hash = await argon2.hash('correct-password');
+		userFindUnique.mockResolvedValue({ id: 1, email: 'user@example.com', password: hash });
+
+		await expect(
+			actions.login(makeRequestEvent('user@example.com', 'correct-password') as never)
+		).rejects.toMatchObject({ status: 302 });
+
+		expect(clearLoginFailures).toHaveBeenCalledWith('user@example.com');
 	});
 });

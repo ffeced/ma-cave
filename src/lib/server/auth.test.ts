@@ -20,6 +20,7 @@ import {
 	createSession,
 	validateSessionToken,
 	invalidateSession,
+	hashSessionToken,
 	SESSION_COOKIE_NAME
 } from './auth';
 
@@ -45,9 +46,11 @@ describe('createSession', () => {
 		expect(sessionCreate).toHaveBeenCalledTimes(1);
 		const { data } = sessionCreate.mock.calls[0][0];
 		expect(data.userId).toBe(42);
-		expect(typeof data.token).toBe('string');
-		// 32 random bytes hex-encoded => 64 hex chars, not guessable/predictable.
+		// Le token stocké est le SHA-256 (64 hex) du token envoyé dans le cookie, jamais le token lui-même.
 		expect(data.token).toMatch(/^[0-9a-f]{64}$/);
+		const [, cookieToken] = cookies.set.mock.calls[0];
+		expect(data.token).not.toBe(cookieToken);
+		expect(data.token).toBe(hashSessionToken(cookieToken));
 		expect(data.expiresAt).toBeInstanceOf(Date);
 		expect(data.expiresAt.getTime()).toBeGreaterThan(Date.now());
 	});
@@ -100,6 +103,9 @@ describe('validateSessionToken', () => {
 		const user = await validateSessionToken('forged-token');
 
 		expect(user).toBeNull();
+		expect(sessionFindUnique).toHaveBeenCalledWith(
+			expect.objectContaining({ where: { token: hashSessionToken('forged-token') } })
+		);
 	});
 
 	it('returns the associated user for a valid, non-expired token', async () => {
@@ -127,7 +133,9 @@ describe('validateSessionToken', () => {
 		const user = await validateSessionToken('expired-token');
 
 		expect(user).toBeNull();
-		expect(sessionDelete).toHaveBeenCalledWith({ where: { token: 'expired-token' } });
+		expect(sessionDelete).toHaveBeenCalledWith({
+			where: { token: hashSessionToken('expired-token') }
+		});
 	});
 });
 
@@ -141,7 +149,9 @@ describe('invalidateSession', () => {
 
 		await invalidateSession('some-token');
 
-		expect(sessionDelete).toHaveBeenCalledWith({ where: { token: 'some-token' } });
+		expect(sessionDelete).toHaveBeenCalledWith({
+			where: { token: hashSessionToken('some-token') }
+		});
 	});
 
 	it('does nothing when there is no token', async () => {

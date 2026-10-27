@@ -31,6 +31,14 @@ model Session {
   createdAt DateTime @default(now())
 }
 
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
 model Domaine {
   id           Int     @id @default(autoincrement())
   nom          String  @unique
