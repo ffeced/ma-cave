@@ -1,6 +1,8 @@
 import { put } from '@vercel/blob';
+import { error } from '@sveltejs/kit';
 import sharp from 'sharp';
 import type { Prisma } from '../../generated/client';
+import { ValidationError, parseVinFields, safeFileBaseName } from './validation';
 
 const AVATAR_MAX_DIMENSION = 1024;
 const AVATAR_WEBP_QUALITY = 80;
@@ -10,25 +12,20 @@ export interface VinFormResult {
 	caracteristiqueIds: number[];
 }
 
-export async function getFormData(request: Request, userId: number): Promise<VinFormResult> {
-	const data = await request.formData();
-	const couleur = data.get('couleur') as string;
-	const domaine = data.get('domaine') as string;
-	const vignoble = data.get('vignoble') as string;
-	const cuvee = data.get('cuvee') as string;
+export const AVATAR_MAX_BYTES = 4 * 1024 * 1024; // sous la limite de 4,5 Mo des requêtes Vercel
+const AVATAR_FORMATS = ['jpeg', 'png', 'webp', 'gif', 'avif', 'heif'];
 
-	const appelation = data.get('appelation') as string;
-	const commentaire = data.get('commentaire') as string;
-	const avatar = data.get('avatar') as File | null;
-	const caracteristiqueIds = data
-		.getAll('caracteristiques')
-		.map((value) => Number(value))
-		.filter((id) => !Number.isNaN(id));
-
-	let avatarUrl = undefined;
-	if (avatar && avatar instanceof File && avatar.size > 0) {
-		const buffer = Buffer.from(await avatar.arrayBuffer());
-		const compressedBuffer = await sharp(buffer)
+/** Valide l'image (taille, format réel décodé par sharp), la redimensionne et l'envoie sur le blob. */
+async function uploadAvatar(avatar: File): Promise<string> {
+	if (avatar.size > AVATAR_MAX_BYTES) {
+		throw new ValidationError("L'image est trop volumineuse (4 Mo max).");
+	}
+	const buffer = Buffer.from(await avatar.arrayBuffer());
+	let compressedBuffer: Buffer;
+	try {
+		const format = (await sharp(buffer).metadata()).format;
+		if (!format || !AVATAR_FORMATS.includes(format)) throw new Error('format');
+		compressedBuffer = await sharp(buffer)
 			.resize({
 				width: AVATAR_MAX_DIMENSION,
 				height: AVATAR_MAX_DIMENSION,
@@ -37,18 +34,36 @@ export async function getFormData(request: Request, userId: number): Promise<Vin
 			})
 			.webp({ quality: AVATAR_WEBP_QUALITY })
 			.toBuffer();
-		const fileName = avatar.name.replace(/\.[^./]+$/, '') + '.webp';
-		const remoteFile = await put(`avatars/${fileName}`, compressedBuffer, {
-			access: 'public',
-			addRandomSuffix: true,
-			contentType: 'image/webp'
-		});
-		avatarUrl = remoteFile.url;
+	} catch {
+		throw new ValidationError("Le fichier n'est pas une image valide.");
 	}
+	const remoteFile = await put(`avatars/${safeFileBaseName(avatar.name)}.webp`, compressedBuffer, {
+		access: 'public',
+		addRandomSuffix: true,
+		contentType: 'image/webp'
+	});
+	return remoteFile.url;
+}
+
+export async function getFormData(request: Request, userId: number): Promise<VinFormResult> {
+	const data = await request.formData();
+	let fields: ReturnType<typeof parseVinFields>;
+	let avatarUrl: string | undefined;
+	try {
+		fields = parseVinFields(data);
+		const avatar = data.get('avatar');
+		if (avatar instanceof File && avatar.size > 0) {
+			avatarUrl = await uploadAvatar(avatar);
+		}
+	} catch (e) {
+		if (e instanceof ValidationError) error(400, e.message);
+		throw e;
+	}
+	const { couleur, domaine, vignoble, cuvee, appelation, commentaire, caracteristiqueIds } = fields;
 
 	const vinData: Prisma.VinCreateInput = {
-		couleur: couleur,
-		cuvee: cuvee,
+		couleur,
+		cuvee,
 		appelation: !appelation
 			? undefined
 			: {
@@ -57,7 +72,7 @@ export async function getFormData(request: Request, userId: number): Promise<Vin
 						create: { nom: appelation }
 					}
 				},
-		commentaire: commentaire,
+		commentaire,
 		vignoble: !vignoble
 			? undefined
 			: {
@@ -74,17 +89,12 @@ export async function getFormData(request: Request, userId: number): Promise<Vin
 			}
 		},
 		imgUrl: avatarUrl,
-		domaine: (() => {
-			if (!domaine) {
-				throw new Error('Le domaine est requis');
+		domaine: {
+			connectOrCreate: {
+				where: { nom: domaine, userId: userId },
+				create: { nom: domaine, userId: userId }
 			}
-			return {
-				connectOrCreate: {
-					where: { nom: domaine, userId: userId },
-					create: { nom: domaine, userId: userId }
-				}
-			};
-		})()
+		}
 	};
 
 	return { vinData, caracteristiqueIds };

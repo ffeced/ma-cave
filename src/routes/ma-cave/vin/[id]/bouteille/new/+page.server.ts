@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { checkConnection } from '$lib/guard';
 import { db } from '$lib/db.server';
 import { fail, redirect } from '@sveltejs/kit';
+import { ValidationError, parseBouteilleFields } from '$lib/service/validation';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const user = checkConnection(locals);
@@ -32,10 +33,14 @@ export const actions = {
 		await db.vin.findUniqueOrThrow({ where: { id: +params.id, userId: user.id } });
 
 		const data = await request.formData();
-		const millesime = Number(data.get('millesime'));
-		const quantite = Number(data.get('quantite'));
-		const volume = data.get('volume') as string;
-		const commentaire = data.get('commentaire') as string;
+		let fields: ReturnType<typeof parseBouteilleFields>;
+		try {
+			fields = parseBouteilleFields(data);
+		} catch (e) {
+			if (e instanceof ValidationError) return fail(400, { error: e.message });
+			throw e;
+		}
+		const { millesime, quantite, volume, commentaire } = fields;
 
 		const count = await db.bouteille.count({ where: { vinId: +params.id, millesime } });
 		if (count > 0) {

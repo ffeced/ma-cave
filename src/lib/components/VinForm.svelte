@@ -95,8 +95,7 @@
 		name="commentaire"
 		placeholder="Commentaire"
 		class="textarea textarea-bordered textarea-lg w-full max-w-xl m-4"
-		bind:value={commentaire}
-	></textarea>
+		bind:value={commentaire}></textarea>
 </div>
 
 <CaracteristiquesSelector {caracteristiques} selected={vin?.caracteristiques ?? []} />

@@ -1,5 +1,5 @@
 export enum Couleur {
-    Rouge = 'Rouge',
-    Blanc = "Blanc",
-    Rose = "Rosé",
-};
+	Rouge = 'Rouge',
+	Blanc = 'Blanc',
+	Rose = 'Rosé'
+}

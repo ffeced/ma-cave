@@ -37,6 +37,5 @@
 		name="commentaire"
 		placeholder="Commentaire"
 		class="textarea textarea-bordered textarea-lg w-full max-w-xl m-4"
-		bind:value={bouteille.commentaire}
-	></textarea>
+		bind:value={bouteille.commentaire}></textarea>
 </div>

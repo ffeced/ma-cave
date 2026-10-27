@@ -1,7 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { checkConnection } from '$lib/guard';
 import { db } from '$lib/db.server';
-import { redirect } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
+import { ValidationError, parseQuantite } from '$lib/service/validation';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const user = checkConnection(locals);
@@ -33,7 +34,13 @@ export const actions = {
 	update: async ({ request, locals, params }) => {
 		const user = checkConnection(locals);
 		const data = await request.formData();
-		const quantite = Number(data.get('quantite'));
+		let quantite: number;
+		try {
+			quantite = parseQuantite(data);
+		} catch (e) {
+			if (e instanceof ValidationError) return fail(400, { error: e.message });
+			throw e;
+		}
 
 		// Vérifie que la bouteille appartient bien à un vin de l'utilisateur connecté.
 		await db.bouteille.findUniqueOrThrow({

@@ -7,9 +7,7 @@
 </script>
 
 <div class="w-full bg-base-100 flex items-center justify-center">
-	<div
-		class="card lg:card-side bg-base-100 shadow-xl w-full max-w-4xl overflow-hidden"
-	>
+	<div class="card lg:card-side bg-base-100 shadow-xl w-full max-w-4xl overflow-hidden">
 		<figure class="lg:w-1/2 shrink-0">
 			{#if vin.imgUrl}
 				<img src={vin.imgUrl} alt="Etiquette" class="w-full h-full object-contain" />
@@ -19,7 +17,8 @@
 		</figure>
 		<div class="card-body lg:w-1/2">
 			<h2 class="card-title text-2xl">
-				<a href="/ma-cave/domaine/{vin?.domaine?.id}" class="link link-hover">{vin?.domaine?.nom}</a>
+				<a href="/ma-cave/domaine/{vin?.domaine?.id}" class="link link-hover">{vin?.domaine?.nom}</a
+				>
 			</h2>
 			<p class="text-xl">{vin?.cuvee}</p>
 			<p class="text-lg text-gray-600">{vin?.appelation?.nom}</p>
