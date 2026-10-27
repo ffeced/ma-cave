@@ -1,5 +1,5 @@
 <script lang="ts">
-	import BouteilleButton from '$lib/components/BouteilleButton.svelte';
+	import BouteilleButton from '#lib/components/BouteilleButton.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import BouteilleButton from './BouteilleButton.svelte';
 
-	import type { VinWithRelations as Vin } from '$lib/model/vin';
+	import type { VinWithRelations as Vin } from '#lib/model/vin.js';
 
 	export let vin: Vin;
 </script>

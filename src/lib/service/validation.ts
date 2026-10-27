@@ -1,5 +1,5 @@
-import { Couleur } from '$lib/model/couleur';
-import { VOLUMES } from '$lib/model/bouteille';
+import { Couleur } from '#lib/model/couleur.js';
+import { VOLUMES } from '#lib/model/bouteille.js';
 
 export class ValidationError extends Error {}
 

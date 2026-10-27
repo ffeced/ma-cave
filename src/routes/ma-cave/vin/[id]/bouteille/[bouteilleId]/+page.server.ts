@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import { checkConnection } from '$lib/guard';
-import { db } from '$lib/db.server';
+import { checkConnection } from '#lib/guard.js';
+import { db } from '#lib/db.server.js';
 import { fail, redirect } from '@sveltejs/kit';
-import { ValidationError, parseQuantite } from '$lib/service/validation';
+import { ValidationError, parseQuantite } from '#lib/service/validation.js';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const user = checkConnection(locals);

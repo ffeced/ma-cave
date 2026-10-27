@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import { checkConnection } from '$lib/guard';
-import { db } from '$lib/db.server';
+import { checkConnection } from '#lib/guard.js';
+import { db } from '#lib/db.server.js';
 import { redirect } from '@sveltejs/kit';
-import { getFormData } from '$lib/service/form.service';
+import { getFormData } from '#lib/service/form.service.js';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	checkConnection(locals);

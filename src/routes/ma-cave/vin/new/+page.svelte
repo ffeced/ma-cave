@@ -1,5 +1,5 @@
 <script lang="ts">
-	import VinForm from '$lib/components/VinForm.svelte';
+	import VinForm from '#lib/components/VinForm.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

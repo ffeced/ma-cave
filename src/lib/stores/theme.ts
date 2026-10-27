@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export const THEMES = ['light', 'retro', 'valentine', 'coffee', 'sunset'] as const;
 export type Theme = (typeof THEMES)[number];

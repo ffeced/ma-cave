@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { waiting } from '$lib/stores/waiting';
+	import { waiting } from '#lib/stores/waiting.js';
 	import { onDestroy } from 'svelte';
 
 	let modal: HTMLDialogElement;

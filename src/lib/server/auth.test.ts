@@ -6,7 +6,7 @@ const { sessionCreate, sessionFindUnique, sessionDelete } = vi.hoisted(() => ({
 	sessionDelete: vi.fn()
 }));
 
-vi.mock('$lib/db.server', () => ({
+vi.mock('#lib/db.server.js', () => ({
 	db: {
 		session: {
 			create: sessionCreate,

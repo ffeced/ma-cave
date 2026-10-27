@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { SESSION_COOKIE_NAME, invalidateSession, clearSessionCookie } from '$lib/server/auth';
+import { SESSION_COOKIE_NAME, invalidateSession, clearSessionCookie } from '#lib/server/auth.js';
 
 // POST uniquement : un simple lien ou une image ne peut pas déconnecter l'utilisateur (CSRF).
 // SvelteKit vérifie déjà l'en-tête Origin sur les POST de formulaire.

@@ -10,15 +10,15 @@ const { userFindUnique, createSession, isLoginBlocked, recordLoginFailure, clear
 		clearLoginFailures: vi.fn()
 	}));
 
-vi.mock('$lib/db.server.js', () => ({
+vi.mock('#lib/db.server.js', () => ({
 	db: { user: { findUnique: userFindUnique } }
 }));
 
-vi.mock('$lib/server/auth', () => ({
+vi.mock('#lib/server/auth.js', () => ({
 	createSession
 }));
 
-vi.mock('$lib/server/rate-limit', () => ({
+vi.mock('#lib/server/rate-limit.js', () => ({
 	isLoginBlocked,
 	recordLoginFailure,
 	clearLoginFailures

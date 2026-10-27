@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Waiting from '$lib/components/Waiting.svelte';
+	import Waiting from '#lib/components/Waiting.svelte';
 	import '../app.css';
 	import '@fortawesome/fontawesome-free/css/all.min.css';
-	import { showWaiting, hideWaiting } from '$lib/stores/waiting';
+	import { showWaiting, hideWaiting } from '#lib/stores/waiting.js';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { applyStoredTheme } from '$lib/stores/theme';
+	import { applyStoredTheme } from '#lib/stores/theme.js';
 	import { onMount } from 'svelte';
 
 	let { children } = $props();
