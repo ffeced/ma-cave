@@ -113,12 +113,12 @@ describe('validateSessionToken', () => {
 		sessionFindUnique.mockResolvedValue({
 			token: 'valid-token',
 			expiresAt: future,
-			user: { id: 7, email: 'user@example.com' }
+			user: { id: 7, email: 'user@example.com', role: 'USER' }
 		});
 
 		const user = await validateSessionToken('valid-token');
 
-		expect(user).toEqual({ id: 7, email: 'user@example.com' });
+		expect(user).toEqual({ id: 7, email: 'user@example.com', role: 'USER' });
 	});
 
 	it('rejects and deletes an expired session', async () => {
@@ -126,7 +126,7 @@ describe('validateSessionToken', () => {
 		sessionFindUnique.mockResolvedValue({
 			token: 'expired-token',
 			expiresAt: past,
-			user: { id: 7, email: 'user@example.com' }
+			user: { id: 7, email: 'user@example.com', role: 'USER' }
 		});
 		sessionDelete.mockResolvedValue({});
 

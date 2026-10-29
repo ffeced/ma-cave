@@ -40,6 +40,10 @@ npm run dev
 
 L'inscription n'existe pas : le compte utilisateur doit être créé directement en base, avec un mot de passe haché en argon2 (`argon2.hash('mot-de-passe')`).
 
+## Rôles
+
+Chaque utilisateur a un rôle (`Role` dans `prisma/schema.prisma`) : `USER` par défaut, ou `ADMIN`. Pour promouvoir un compte : `UPDATE "User" SET role = 'ADMIN' WHERE email = '...';`. Pour restreindre une route : `checkRole(locals, 'ADMIN')` dans son `+page.server.ts` (403 si le rôle ne correspond pas). Un futur rôle `PREMIUM` s'ajoute à l'enum, puis s'autorise explicitement, par ex. `checkRole(locals, 'PREMIUM', 'ADMIN')`.
+
 ## Scripts
 
 | Commande           | Rôle                                              |
@@ -57,7 +61,7 @@ L'inscription n'existe pas : le compte utilisateur doit être créé directement
 ```
 prisma/schema.prisma        modèle de données
 src/hooks.server.ts         session utilisateur + en-têtes de sécurité
-src/lib/guard.ts            checkConnection : protège les routes
+src/lib/guard.ts            checkConnection / checkRole : protègent les routes
 src/lib/server/auth.ts      sessions (cookie + hash SHA-256 en base)
 src/lib/server/rate-limit.ts  limitation des tentatives de connexion
 src/lib/service/            validation des formulaires, upload d'étiquettes

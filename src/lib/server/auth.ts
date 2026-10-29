@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
 import { db } from '#lib/db.server.js';
+import type { Role } from '../../generated/enums.js';
 
 export const SESSION_COOKIE_NAME = 'session_token';
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24 * 7; // 7 jours
@@ -33,13 +34,13 @@ export async function createSession(userId: number, cookies: Cookies) {
 /** Vérifie un token de session en base et retourne l'utilisateur associé, ou null si invalide/expiré. */
 export async function validateSessionToken(
 	token: string | undefined
-): Promise<{ id: number; email: string } | null> {
+): Promise<{ id: number; email: string; role: Role } | null> {
 	if (!token) return null;
 
 	const hashed = hashSessionToken(token);
 	const session = await db.session.findUnique({
 		where: { token: hashed },
-		include: { user: { select: { id: true, email: true } } }
+		include: { user: { select: { id: true, email: true, role: true } } }
 	});
 
 	if (!session) return null;

@@ -4,7 +4,7 @@ declare global {
 	namespace App {
 		// interface Error {}
 		interface Locals {
-			user: { id: number; email: string } | null;
+			user: { id: number; email: string; role: import('./generated/enums').Role } | null;
 		}
 		// interface PageData {}
 		// interface PageState {}

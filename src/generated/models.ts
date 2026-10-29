@@ -8,13 +8,13 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User'
-export type * from './models/Session'
-export type * from './models/LoginAttempt'
-export type * from './models/Domaine'
-export type * from './models/Vignoble'
-export type * from './models/Appelation'
-export type * from './models/Vin'
-export type * from './models/Bouteille'
-export type * from './models/Caracteristique'
-export type * from './commonInputTypes'
+export type * from './models/User.ts'
+export type * from './models/Session.ts'
+export type * from './models/LoginAttempt.ts'
+export type * from './models/Domaine.ts'
+export type * from './models/Vignoble.ts'
+export type * from './models/Appelation.ts'
+export type * from './models/Vin.ts'
+export type * from './models/Bouteille.ts'
+export type * from './models/Caracteristique.ts'
+export type * from './commonInputTypes.ts'
