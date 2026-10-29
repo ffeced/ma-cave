@@ -39,7 +39,10 @@ export type DomaineSumAggregateOutputType = {
 export type DomaineMinAggregateOutputType = {
   id: number | null
   nom: string | null
-  adresse: string | null
+  rue: string | null
+  codePostal: string | null
+  ville: string | null
+  pays: string | null
   telephone: string | null
   siteInternet: string | null
   logoUrl: string | null
@@ -49,7 +52,10 @@ export type DomaineMinAggregateOutputType = {
 export type DomaineMaxAggregateOutputType = {
   id: number | null
   nom: string | null
-  adresse: string | null
+  rue: string | null
+  codePostal: string | null
+  ville: string | null
+  pays: string | null
   telephone: string | null
   siteInternet: string | null
   logoUrl: string | null
@@ -59,7 +65,10 @@ export type DomaineMaxAggregateOutputType = {
 export type DomaineCountAggregateOutputType = {
   id: number
   nom: number
-  adresse: number
+  rue: number
+  codePostal: number
+  ville: number
+  pays: number
   telephone: number
   siteInternet: number
   logoUrl: number
@@ -81,7 +90,10 @@ export type DomaineSumAggregateInputType = {
 export type DomaineMinAggregateInputType = {
   id?: true
   nom?: true
-  adresse?: true
+  rue?: true
+  codePostal?: true
+  ville?: true
+  pays?: true
   telephone?: true
   siteInternet?: true
   logoUrl?: true
@@ -91,7 +103,10 @@ export type DomaineMinAggregateInputType = {
 export type DomaineMaxAggregateInputType = {
   id?: true
   nom?: true
-  adresse?: true
+  rue?: true
+  codePostal?: true
+  ville?: true
+  pays?: true
   telephone?: true
   siteInternet?: true
   logoUrl?: true
@@ -101,7 +116,10 @@ export type DomaineMaxAggregateInputType = {
 export type DomaineCountAggregateInputType = {
   id?: true
   nom?: true
-  adresse?: true
+  rue?: true
+  codePostal?: true
+  ville?: true
+  pays?: true
   telephone?: true
   siteInternet?: true
   logoUrl?: true
@@ -198,7 +216,10 @@ export type DomaineGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type DomaineGroupByOutputType = {
   id: number
   nom: string
-  adresse: string | null
+  rue: string | null
+  codePostal: string | null
+  ville: string | null
+  pays: string | null
   telephone: string | null
   siteInternet: string | null
   logoUrl: string | null
@@ -231,7 +252,10 @@ export type DomaineWhereInput = {
   NOT?: Prisma.DomaineWhereInput | Prisma.DomaineWhereInput[]
   id?: Prisma.IntFilter<"Domaine"> | number
   nom?: Prisma.StringFilter<"Domaine"> | string
-  adresse?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  rue?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  codePostal?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  ville?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  pays?: Prisma.StringNullableFilter<"Domaine"> | string | null
   telephone?: Prisma.StringNullableFilter<"Domaine"> | string | null
   siteInternet?: Prisma.StringNullableFilter<"Domaine"> | string | null
   logoUrl?: Prisma.StringNullableFilter<"Domaine"> | string | null
@@ -243,7 +267,10 @@ export type DomaineWhereInput = {
 export type DomaineOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
-  adresse?: Prisma.SortOrderInput | Prisma.SortOrder
+  rue?: Prisma.SortOrderInput | Prisma.SortOrder
+  codePostal?: Prisma.SortOrderInput | Prisma.SortOrder
+  ville?: Prisma.SortOrderInput | Prisma.SortOrder
+  pays?: Prisma.SortOrderInput | Prisma.SortOrder
   telephone?: Prisma.SortOrderInput | Prisma.SortOrder
   siteInternet?: Prisma.SortOrderInput | Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -258,7 +285,10 @@ export type DomaineWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.DomaineWhereInput | Prisma.DomaineWhereInput[]
   OR?: Prisma.DomaineWhereInput[]
   NOT?: Prisma.DomaineWhereInput | Prisma.DomaineWhereInput[]
-  adresse?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  rue?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  codePostal?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  ville?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  pays?: Prisma.StringNullableFilter<"Domaine"> | string | null
   telephone?: Prisma.StringNullableFilter<"Domaine"> | string | null
   siteInternet?: Prisma.StringNullableFilter<"Domaine"> | string | null
   logoUrl?: Prisma.StringNullableFilter<"Domaine"> | string | null
@@ -270,7 +300,10 @@ export type DomaineWhereUniqueInput = Prisma.AtLeast<{
 export type DomaineOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
-  adresse?: Prisma.SortOrderInput | Prisma.SortOrder
+  rue?: Prisma.SortOrderInput | Prisma.SortOrder
+  codePostal?: Prisma.SortOrderInput | Prisma.SortOrder
+  ville?: Prisma.SortOrderInput | Prisma.SortOrder
+  pays?: Prisma.SortOrderInput | Prisma.SortOrder
   telephone?: Prisma.SortOrderInput | Prisma.SortOrder
   siteInternet?: Prisma.SortOrderInput | Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -288,7 +321,10 @@ export type DomaineScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DomaineScalarWhereWithAggregatesInput | Prisma.DomaineScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Domaine"> | number
   nom?: Prisma.StringWithAggregatesFilter<"Domaine"> | string
-  adresse?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
+  rue?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
+  codePostal?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
+  ville?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
+  pays?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
   telephone?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
   siteInternet?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
   logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Domaine"> | string | null
@@ -297,7 +333,10 @@ export type DomaineScalarWhereWithAggregatesInput = {
 
 export type DomaineCreateInput = {
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -308,7 +347,10 @@ export type DomaineCreateInput = {
 export type DomaineUncheckedCreateInput = {
   id?: number
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -318,7 +360,10 @@ export type DomaineUncheckedCreateInput = {
 
 export type DomaineUpdateInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -329,7 +374,10 @@ export type DomaineUpdateInput = {
 export type DomaineUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -340,7 +388,10 @@ export type DomaineUncheckedUpdateInput = {
 export type DomaineCreateManyInput = {
   id?: number
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -349,7 +400,10 @@ export type DomaineCreateManyInput = {
 
 export type DomaineUpdateManyMutationInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -358,7 +412,10 @@ export type DomaineUpdateManyMutationInput = {
 export type DomaineUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -378,7 +435,10 @@ export type DomaineOrderByRelationAggregateInput = {
 export type DomaineCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
-  adresse?: Prisma.SortOrder
+  rue?: Prisma.SortOrder
+  codePostal?: Prisma.SortOrder
+  ville?: Prisma.SortOrder
+  pays?: Prisma.SortOrder
   telephone?: Prisma.SortOrder
   siteInternet?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
@@ -393,7 +453,10 @@ export type DomaineAvgOrderByAggregateInput = {
 export type DomaineMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
-  adresse?: Prisma.SortOrder
+  rue?: Prisma.SortOrder
+  codePostal?: Prisma.SortOrder
+  ville?: Prisma.SortOrder
+  pays?: Prisma.SortOrder
   telephone?: Prisma.SortOrder
   siteInternet?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
@@ -403,7 +466,10 @@ export type DomaineMaxOrderByAggregateInput = {
 export type DomaineMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
-  adresse?: Prisma.SortOrder
+  rue?: Prisma.SortOrder
+  codePostal?: Prisma.SortOrder
+  ville?: Prisma.SortOrder
+  pays?: Prisma.SortOrder
   telephone?: Prisma.SortOrder
   siteInternet?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
@@ -482,7 +548,10 @@ export type DomaineUpdateOneRequiredWithoutVinNestedInput = {
 
 export type DomaineCreateWithoutUserInput = {
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -492,7 +561,10 @@ export type DomaineCreateWithoutUserInput = {
 export type DomaineUncheckedCreateWithoutUserInput = {
   id?: number
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -531,7 +603,10 @@ export type DomaineScalarWhereInput = {
   NOT?: Prisma.DomaineScalarWhereInput | Prisma.DomaineScalarWhereInput[]
   id?: Prisma.IntFilter<"Domaine"> | number
   nom?: Prisma.StringFilter<"Domaine"> | string
-  adresse?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  rue?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  codePostal?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  ville?: Prisma.StringNullableFilter<"Domaine"> | string | null
+  pays?: Prisma.StringNullableFilter<"Domaine"> | string | null
   telephone?: Prisma.StringNullableFilter<"Domaine"> | string | null
   siteInternet?: Prisma.StringNullableFilter<"Domaine"> | string | null
   logoUrl?: Prisma.StringNullableFilter<"Domaine"> | string | null
@@ -540,7 +615,10 @@ export type DomaineScalarWhereInput = {
 
 export type DomaineCreateWithoutVinInput = {
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -550,7 +628,10 @@ export type DomaineCreateWithoutVinInput = {
 export type DomaineUncheckedCreateWithoutVinInput = {
   id?: number
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -575,7 +656,10 @@ export type DomaineUpdateToOneWithWhereWithoutVinInput = {
 
 export type DomaineUpdateWithoutVinInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -585,7 +669,10 @@ export type DomaineUpdateWithoutVinInput = {
 export type DomaineUncheckedUpdateWithoutVinInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -595,7 +682,10 @@ export type DomaineUncheckedUpdateWithoutVinInput = {
 export type DomaineCreateManyUserInput = {
   id?: number
   nom: string
-  adresse?: string | null
+  rue?: string | null
+  codePostal?: string | null
+  ville?: string | null
+  pays?: string | null
   telephone?: string | null
   siteInternet?: string | null
   logoUrl?: string | null
@@ -603,7 +693,10 @@ export type DomaineCreateManyUserInput = {
 
 export type DomaineUpdateWithoutUserInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -613,7 +706,10 @@ export type DomaineUpdateWithoutUserInput = {
 export type DomaineUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -623,7 +719,10 @@ export type DomaineUncheckedUpdateWithoutUserInput = {
 export type DomaineUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nom?: Prisma.StringFieldUpdateOperationsInput | string
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codePostal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteInternet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -663,7 +762,10 @@ export type DomaineCountOutputTypeCountVinArgs<ExtArgs extends runtime.Types.Ext
 export type DomaineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nom?: boolean
-  adresse?: boolean
+  rue?: boolean
+  codePostal?: boolean
+  ville?: boolean
+  pays?: boolean
   telephone?: boolean
   siteInternet?: boolean
   logoUrl?: boolean
@@ -676,7 +778,10 @@ export type DomaineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type DomaineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nom?: boolean
-  adresse?: boolean
+  rue?: boolean
+  codePostal?: boolean
+  ville?: boolean
+  pays?: boolean
   telephone?: boolean
   siteInternet?: boolean
   logoUrl?: boolean
@@ -687,7 +792,10 @@ export type DomaineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type DomaineSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nom?: boolean
-  adresse?: boolean
+  rue?: boolean
+  codePostal?: boolean
+  ville?: boolean
+  pays?: boolean
   telephone?: boolean
   siteInternet?: boolean
   logoUrl?: boolean
@@ -698,14 +806,17 @@ export type DomaineSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type DomaineSelectScalar = {
   id?: boolean
   nom?: boolean
-  adresse?: boolean
+  rue?: boolean
+  codePostal?: boolean
+  ville?: boolean
+  pays?: boolean
   telephone?: boolean
   siteInternet?: boolean
   logoUrl?: boolean
   userId?: boolean
 }
 
-export type DomaineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nom" | "adresse" | "telephone" | "siteInternet" | "logoUrl" | "userId", ExtArgs["result"]["domaine"]>
+export type DomaineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nom" | "rue" | "codePostal" | "ville" | "pays" | "telephone" | "siteInternet" | "logoUrl" | "userId", ExtArgs["result"]["domaine"]>
 export type DomaineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   Vin?: boolean | Prisma.Domaine$VinArgs<ExtArgs>
@@ -727,7 +838,10 @@ export type $DomainePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nom: string
-    adresse: string | null
+    rue: string | null
+    codePostal: string | null
+    ville: string | null
+    pays: string | null
     telephone: string | null
     siteInternet: string | null
     logoUrl: string | null
@@ -1159,7 +1273,10 @@ export interface Prisma__DomaineClient<T, Null = never, ExtArgs extends runtime.
 export interface DomaineFieldRefs {
   readonly id: Prisma.FieldRef<"Domaine", 'Int'>
   readonly nom: Prisma.FieldRef<"Domaine", 'String'>
-  readonly adresse: Prisma.FieldRef<"Domaine", 'String'>
+  readonly rue: Prisma.FieldRef<"Domaine", 'String'>
+  readonly codePostal: Prisma.FieldRef<"Domaine", 'String'>
+  readonly ville: Prisma.FieldRef<"Domaine", 'String'>
+  readonly pays: Prisma.FieldRef<"Domaine", 'String'>
   readonly telephone: Prisma.FieldRef<"Domaine", 'String'>
   readonly siteInternet: Prisma.FieldRef<"Domaine", 'String'>
   readonly logoUrl: Prisma.FieldRef<"Domaine", 'String'>

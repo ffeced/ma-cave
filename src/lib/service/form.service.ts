@@ -16,7 +16,7 @@ export const AVATAR_MAX_BYTES = 4 * 1024 * 1024; // sous la limite de 4,5 Mo des
 const AVATAR_FORMATS = ['jpeg', 'png', 'webp', 'gif', 'avif', 'heif'];
 
 /** Valide l'image (taille, format réel décodé par sharp), la redimensionne et l'envoie sur le blob. */
-async function uploadAvatar(avatar: File): Promise<string> {
+export async function uploadImage(avatar: File, folder = 'avatars'): Promise<string> {
 	if (avatar.size > AVATAR_MAX_BYTES) {
 		throw new ValidationError("L'image est trop volumineuse (4 Mo max).");
 	}
@@ -37,11 +37,15 @@ async function uploadAvatar(avatar: File): Promise<string> {
 	} catch {
 		throw new ValidationError("Le fichier n'est pas une image valide.");
 	}
-	const remoteFile = await put(`avatars/${safeFileBaseName(avatar.name)}.webp`, compressedBuffer, {
-		access: 'public',
-		addRandomSuffix: true,
-		contentType: 'image/webp'
-	});
+	const remoteFile = await put(
+		`${folder}/${safeFileBaseName(avatar.name)}.webp`,
+		compressedBuffer,
+		{
+			access: 'public',
+			addRandomSuffix: true,
+			contentType: 'image/webp'
+		}
+	);
 	return remoteFile.url;
 }
 
@@ -53,7 +57,7 @@ export async function getFormData(request: Request, userId: number): Promise<Vin
 		fields = parseVinFields(data);
 		const avatar = data.get('avatar');
 		if (avatar instanceof File && avatar.size > 0) {
-			avatarUrl = await uploadAvatar(avatar);
+			avatarUrl = await uploadImage(avatar);
 		}
 	} catch (e) {
 		if (e instanceof ValidationError) error(400, e.message);

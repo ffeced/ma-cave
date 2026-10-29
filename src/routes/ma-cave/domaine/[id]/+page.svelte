@@ -16,8 +16,14 @@
 		</figure>
 		<div class="card-body lg:w-1/2">
 			<h2 class="card-title text-2xl">{domaine.nom}</h2>
-			{#if domaine.adresse}
-				<p class="text-lg text-gray-600">{domaine.adresse}</p>
+			{#if domaine.rue || domaine.codePostal || domaine.ville || domaine.pays}
+				<address class="text-lg text-gray-600 not-italic">
+					{#if domaine.rue}<div>{domaine.rue}</div>{/if}
+					{#if domaine.codePostal || domaine.ville}
+						<div>{[domaine.codePostal, domaine.ville].filter(Boolean).join(' ')}</div>
+					{/if}
+					{#if domaine.pays}<div>{domaine.pays}</div>{/if}
+				</address>
 			{/if}
 			{#if domaine.telephone}
 				<p>
@@ -35,6 +41,9 @@
 				</p>
 			{/if}
 			<div class="card-actions justify-end mt-4">
+				{#if data.isAdmin}
+					<a href="/ma-cave/domaine/{domaine.id}/update" class="btn btn-primary">Modifier</a>
+				{/if}
 				<a href="/ma-cave" class="btn btn-secondary">Retour à la cave</a>
 			</div>
 		</div>

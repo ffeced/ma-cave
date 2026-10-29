@@ -48,7 +48,10 @@ model LoginAttempt {
 model Domaine {
   id           Int     @id @default(autoincrement())
   nom          String  @unique
-  adresse      String?
+  rue          String?
+  codePostal   String?
+  ville        String?
+  pays         String?
   telephone    String?
   siteInternet String?
   logoUrl      String?

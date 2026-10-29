@@ -6,6 +6,7 @@ import { redirect } from '@sveltejs/kit';
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const user = checkConnection(locals);
 	return {
+		isAdmin: user.role === 'ADMIN',
 		domaine: await db.domaine
 			.findUniqueOrThrow({
 				where: {

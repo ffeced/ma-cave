@@ -1163,7 +1163,10 @@ export type LoginAttemptScalarFieldEnum = (typeof LoginAttemptScalarFieldEnum)[k
 export const DomaineScalarFieldEnum = {
   id: 'id',
   nom: 'nom',
-  adresse: 'adresse',
+  rue: 'rue',
+  codePostal: 'codePostal',
+  ville: 'ville',
+  pays: 'pays',
   telephone: 'telephone',
   siteInternet: 'siteInternet',
   logoUrl: 'logoUrl',
