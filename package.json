@@ -56,5 +56,13 @@
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
+	},
+	"allowScripts": {
+		"@prisma/engines@7.10.1": true,
+		"argon2@0.45.1": true,
+		"esbuild@0.27.0": true,
+		"esbuild@0.27.7": true,
+		"koffi@3.3.3": true,
+		"prisma@7.10.1": true
 	}
 }
