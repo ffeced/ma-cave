@@ -7,7 +7,7 @@
 
 <div class="w-full bg-base-100 flex items-center justify-center">
 	<div class="card lg:card-side bg-base-100 shadow-xl w-full max-w-4xl overflow-hidden">
-		<figure class="lg:w-1/2 shrink-0">
+		<figure class="lg:w-1/2 shrink-0 bg-white">
 			{#if domaine.logoUrl}
 				<img src={domaine.logoUrl} alt="Logo du domaine" class="w-full h-full object-contain" />
 			{:else}
