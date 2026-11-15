@@ -7,7 +7,7 @@
 	import { applyStoredTheme } from '#lib/stores/theme.js';
 	import { onMount } from 'svelte';
 
-	let { children } = $props();
+	let { children, data } = $props();
 
 	onMount(() => {
 		applyStoredTheme();
@@ -33,6 +33,15 @@
 				<a href="/ma-cave" class="btn btn-ghost text-xl">Ma cave</a>
 			</div>
 			<div class="flex-none">
+				{#if data.canUseSommelier}
+					<a
+						href="/ma-cave/sommelier"
+						aria-label="Sommelier"
+						class="btn btn-ghost btn-circle avatar"
+					>
+						<i class="fa-regular fa-comment-dots text-xl"></i>
+					</a>
+				{/if}
 				<a href="/ma-cave/vin/new" aria-label="New" class="btn btn-ghost btn-circle avatar">
 					<i class="fa-regular fa-plus text-xl"></i>
 				</a>

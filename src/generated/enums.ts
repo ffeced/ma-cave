@@ -11,6 +11,7 @@
 
 export const Role = {
   USER: 'USER',
+  PREMIUM: 'PREMIUM',
   ADMIN: 'ADMIN'
 } as const
 

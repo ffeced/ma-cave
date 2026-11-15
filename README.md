@@ -27,6 +27,9 @@ POSTGRES_PRISMA_URL="postgresql://user:password@localhost:5432/ma_cave"
 
 # Token Vercel Blob, nécessaire pour envoyer les étiquettes
 BLOB_READ_WRITE_TOKEN="..."
+
+# Clé de l'API Mistral (console.mistral.ai), nécessaire pour le chat du sommelier (/ma-cave/sommelier)
+MISTRAL_API_KEY="..."
 ```
 
 ## Démarrage
