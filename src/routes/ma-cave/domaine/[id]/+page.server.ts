@@ -9,9 +9,13 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		isAdmin: user.role === 'ADMIN',
 		domaine: await db.domaine
 			.findUniqueOrThrow({
-				where: {
-					id: +params.id,
-					userId: user.id
+				where: { id: +params.id, userId: user.id },
+				include: {
+					Vin: {
+						where: { userId: user.id },
+						include: { appelation: { select: { nom: true } }, bouteilles: true },
+						orderBy: { cuvee: 'asc' }
+					}
 				}
 			})
 			.catch(() => {

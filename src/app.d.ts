@@ -7,7 +7,10 @@ declare global {
 			user: { id: number; email: string; role: import('./generated/enums').Role } | null;
 		}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** Vin ouvert dans le tiroir de la cave (shallow routing). */
+			vinId?: number;
+		}
 		// interface Platform {}
 	}
 }
