@@ -128,99 +128,110 @@
 	<title>Sommelier – Ma Cave</title>
 </svelte:head>
 
-<div class="w-full max-w-3xl mx-auto px-4 pb-6 flex flex-col gap-4">
-	<h1 class="text-2xl font-semibold">Sommelier</h1>
+<div class="w-full max-w-5xl mx-auto px-4 pb-6 flex gap-6 items-start">
+	<img
+		src="/xaviere.webp"
+		alt="Xavière, la sommelière"
+		class="hidden md:block w-60 shrink-0 sticky top-4 rounded-box shadow-md aspect-2/3 object-cover"
+	/>
+	<div class="grow min-w-0 flex flex-col gap-4">
+		<h1 class="text-2xl font-semibold">Sommelier</h1>
 
-	{#if data.vins.length === 0}
-		<div class="alert">
-			<span>
-				Ta cave est vide pour l’instant.
-				<a class="link" href="/ma-cave/vin/new">Ajoute un vin</a> pour que le sommelier puisse te conseiller.
-			</span>
-		</div>
-	{:else}
-		{#if messages.length === 0}
-			<p>
-				Dis-moi ce que tu prépares, et je te propose la bonne bouteille parmi tes {data.vins.length}
-				{data.vins.length > 1 ? 'vins' : 'vin'} en stock.
-			</p>
-			<div class="flex flex-wrap gap-2">
-				{#each SUGGESTIONS as suggestion (suggestion)}
-					<button
-						type="button"
-						class="btn btn-sm btn-outline h-auto py-1 font-normal text-left"
-						onclick={() => send(suggestion)}
-					>
-						{suggestion}
-					</button>
+		{#if data.vins.length === 0}
+			<div class="alert">
+				<span>
+					Ta cave est vide pour l’instant.
+					<a class="link" href="/ma-cave/vin/new">Ajoute un vin</a> pour que le sommelier puisse te conseiller.
+				</span>
+			</div>
+		{:else}
+			{#if messages.length === 0}
+				<p>
+					Dis-moi ce que tu prépares, et je te propose la bonne bouteille parmi tes {data.vins
+						.length}
+					{data.vins.length > 1 ? 'vins' : 'vin'} en stock.
+				</p>
+				<div class="flex flex-wrap gap-2">
+					{#each SUGGESTIONS as suggestion (suggestion)}
+						<button
+							type="button"
+							class="btn btn-sm btn-outline h-auto py-1 font-normal text-left"
+							onclick={() => send(suggestion)}
+						>
+							{suggestion}
+						</button>
+					{/each}
+				</div>
+			{/if}
+
+			<div aria-live="polite">
+				{#each messages as message, index (index)}
+					<div class="chat {message.role === 'user' ? 'chat-end' : 'chat-start'}">
+						<div
+							class="chat-bubble whitespace-pre-wrap wrap-break-word {message.role === 'user'
+								? 'chat-bubble-primary'
+								: ''}"
+						>
+							{#if message.role === 'user'}
+								{message.content}
+							{:else if message.content}
+								{#each parseReply(message.content, labels) as segment, segmentIndex (segmentIndex)}
+									{#if segment.type === 'text'}
+										{segment.text}
+									{:else if segment.type === 'vin'}
+										<a class="link font-semibold" href="/ma-cave/vin/{segment.id}"
+											>{segment.label}</a
+										>
+									{:else}
+										<em>(vin introuvable dans ta cave)</em>
+									{/if}
+								{/each}
+							{:else}
+								<span class="loading loading-dots loading-sm" aria-label="Réflexion en cours"
+								></span>
+							{/if}
+						</div>
+					</div>
 				{/each}
 			</div>
-		{/if}
 
-		<div aria-live="polite">
-			{#each messages as message, index (index)}
-				<div class="chat {message.role === 'user' ? 'chat-end' : 'chat-start'}">
-					<div
-						class="chat-bubble whitespace-pre-wrap wrap-break-word {message.role === 'user'
-							? 'chat-bubble-primary'
-							: ''}"
-					>
-						{#if message.role === 'user'}
-							{message.content}
-						{:else if message.content}
-							{#each parseReply(message.content, labels) as segment, segmentIndex (segmentIndex)}
-								{#if segment.type === 'text'}
-									{segment.text}
-								{:else if segment.type === 'vin'}
-									<a class="link font-semibold" href="/ma-cave/vin/{segment.id}">{segment.label}</a>
-								{:else}
-									<em>(vin introuvable dans ta cave)</em>
-								{/if}
-							{/each}
-						{:else}
-							<span class="loading loading-dots loading-sm" aria-label="Réflexion en cours"></span>
-						{/if}
-					</div>
-				</div>
-			{/each}
-		</div>
-
-		{#if notice}
-			<div class="alert alert-warning" role="status"><span>{notice}</span></div>
-		{/if}
-		{#if errorMessage}
-			<div class="alert alert-error" role="alert"><span>{errorMessage}</span></div>
-		{/if}
-
-		<form class="flex items-end gap-2" onsubmit={onSubmit}>
-			<textarea
-				class="textarea textarea-bordered grow"
-				rows="2"
-				maxlength={MAX_USER_CHARS}
-				placeholder="Que mangez-vous ? Quelle est l'occasion ?"
-				aria-label="Votre message"
-				bind:value={draft}
-				onkeydown={onKeydown}></textarea>
-			{#if streaming}
-				<button
-					type="button"
-					class="btn btn-square"
-					aria-label="Arrêter"
-					onclick={() => controller?.abort()}
-				>
-					<i class="fa-solid fa-stop"></i>
-				</button>
-			{:else}
-				<button
-					type="submit"
-					class="btn btn-primary btn-square"
-					aria-label="Envoyer"
-					disabled={!draft.trim()}
-				>
-					<i class="fa-solid fa-paper-plane"></i>
-				</button>
+			{#if notice}
+				<div class="alert alert-warning" role="status"><span>{notice}</span></div>
 			{/if}
-		</form>
-		<div bind:this={bottom}></div>
-	{/if}
+			{#if errorMessage}
+				<div class="alert alert-error" role="alert"><span>{errorMessage}</span></div>
+			{/if}
+
+			<form class="flex items-end gap-2" onsubmit={onSubmit}>
+				<textarea
+					class="textarea textarea-bordered grow"
+					rows="2"
+					maxlength={MAX_USER_CHARS}
+					placeholder="Que mangez-vous ? Quelle est l'occasion ?"
+					aria-label="Votre message"
+					bind:value={draft}
+					onkeydown={onKeydown}></textarea>
+				{#if streaming}
+					<button
+						type="button"
+						class="btn btn-square"
+						aria-label="Arrêter"
+						onclick={() => controller?.abort()}
+					>
+						<i class="fa-solid fa-stop"></i>
+					</button>
+				{:else}
+					<button
+						type="submit"
+						class="btn btn-primary btn-square"
+						aria-label="Envoyer"
+						disabled={!draft.trim()}
+					>
+						<i class="fa-solid fa-paper-plane"></i>
+					</button>
+				{/if}
+			</form>
+			<div bind:this={bottom}></div>
+		{/if}
+	</div>
 </div>
