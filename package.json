@@ -13,7 +13,6 @@
 		"format": "prettier --write ."
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/adapter-vercel": "^7.0.2",
 		"@sveltejs/kit": "^3.1.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -59,7 +58,7 @@
 	},
 	"allowScripts": {
 		"@prisma/engines@7.10.1": true,
-		"argon2@0.45.1": true,
+		"argon2@0.45.3": true,
 		"esbuild@0.27.0": true,
 		"esbuild@0.27.7": true,
 		"koffi@3.3.3": true,
