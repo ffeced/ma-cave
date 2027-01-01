@@ -96,13 +96,13 @@
 						<form
 							method="POST"
 							action="/ma-cave/vin/{vin.id}?/boire"
-							use:enhance={() => {
+							{@attach enhance(() => {
 								pending = bouteille.id;
 								return async ({ update }) => {
 									await update({ reset: false, navigate: false });
 									pending = null;
 								};
-							}}
+							})}
 						>
 							<input type="hidden" name="bouteilleId" value={bouteille.id} />
 							<button
