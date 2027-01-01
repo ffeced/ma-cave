@@ -179,9 +179,9 @@
 									{#if segment.type === 'text'}
 										{segment.text}
 									{:else if segment.type === 'vin'}
-										<a class="link font-semibold" href="/ma-cave/vin/{segment.id}"
-											>{segment.label}</a
-										>
+										<a class="link font-semibold" href="/ma-cave/vin/{segment.id}">
+											{segment.label}
+										</a>
 									{:else}
 										<em>(vin introuvable dans ta cave)</em>
 									{/if}

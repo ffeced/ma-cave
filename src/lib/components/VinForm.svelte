@@ -24,7 +24,7 @@
 <div>
 	<select name="couleur" required class="select select-bordered m-4" bind:value={couleur}>
 		<option disabled value="">Type (obligatoire)</option>
-		{#each Object.values(Couleur) as color}
+		{#each Object.values(Couleur) as color (color)}
 			<option value={color}>{color}</option>
 		{/each}
 	</select>
@@ -39,7 +39,7 @@
 		bind:value={domaine}
 	/>
 	<datalist id="domaines">
-		{#each domaines as d}
+		{#each domaines as d (d.id)}
 			<option value={d.nom}></option>
 		{/each}
 	</datalist>
@@ -64,7 +64,7 @@
 		bind:value={vignoble}
 	/>
 	<datalist id="vignobles">
-		{#each vignobles as v}
+		{#each vignobles as v (v.id)}
 			<option value={v.nom}></option>
 		{/each}
 	</datalist>
@@ -78,7 +78,7 @@
 	/>
 
 	<datalist id="appelations">
-		{#each appelations as a}
+		{#each appelations as a (a.id)}
 			<option value={a.nom}></option>
 		{/each}
 	</datalist>

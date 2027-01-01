@@ -49,7 +49,7 @@ export const actions = {
 				values: { millesime, quantite }
 			});
 		}
-		const vin = await db.bouteille.create({
+		await db.bouteille.create({
 			data: { millesime, quantite, volume, commentaire, vinId: +params.id }
 		});
 

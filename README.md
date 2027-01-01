@@ -49,15 +49,15 @@ Chaque utilisateur a un rôle (`Role` dans `prisma/schema.prisma`) : `USER` par 
 
 ## Scripts
 
-| Commande           | Rôle                                              |
-| ------------------ | ------------------------------------------------- |
-| `npm run dev`      | serveur de développement                          |
-| `npm run build`    | build de production                               |
-| `npm run preview`  | prévisualiser le build                            |
-| `npm test`         | tests Vitest (mode watch)                         |
-| `npm run check`    | vérification des types (`svelte-check`)           |
-| `npm run lint`     | Prettier + ESLint                                 |
-| `npm run format`   | formater le code avec Prettier                    |
+| Commande          | Rôle                                    |
+| ----------------- | --------------------------------------- |
+| `npm run dev`     | serveur de développement                |
+| `npm run build`   | build de production                     |
+| `npm run preview` | prévisualiser le build                  |
+| `npm test`        | tests Vitest (mode watch)               |
+| `npm run check`   | vérification des types (`svelte-check`) |
+| `npm run lint`    | Prettier + ESLint                       |
+| `npm run format`  | formater le code avec Prettier          |
 
 ## Structure
 
