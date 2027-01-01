@@ -19,9 +19,9 @@
 	disabled={!!bouteille.id}
 	bind:value={bouteille.volume}
 >
-	<option selected value={'0,75L'}>{'0,75L'}</option>
-	<option value={'1,5L'}>{'1,5L'}</option>
-	<option value={'0,375L'}>{'0,375L'}</option>
+	<option selected value="0,75L">0,75L</option>
+	<option value="1,5L">1,5L</option>
+	<option value="0,375L">0,375L</option>
 </select>
 
 <input

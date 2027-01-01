@@ -11,13 +11,9 @@
 	let selectedIds = $state(new Set(selected.map((c) => c.id)));
 
 	function toggle(id: number) {
-		const next = new Set(selectedIds);
-		if (next.has(id)) {
-			next.delete(id);
-		} else {
-			next.add(id);
-		}
-		selectedIds = next;
+		selectedIds = selectedIds.has(id)
+			? new Set([...selectedIds].filter((selectedId) => selectedId !== id))
+			: new Set([...selectedIds, id]);
 	}
 </script>
 
